@@ -6,9 +6,9 @@
 
 **LANBrowsing** compares Google Chrome on Linux with Trivalent, Brave Origin and Helium. Review the [installation instructions](lanbrowsing/starter/README.md) and [test limits](lanbrowsing/starter/Verification.md) before using the files. The managed policy applies to all Chrome profiles and **turns off Safe Browsing**. Replace or remove the reserved `.example` entries. DuckDuckGo is the configured search provider and has a site-data exception.
 
-To read both guides offline, extract the repository and open [docs/index.html](docs/index.html). Keep the rest of `docs/` alongside it. Selecting a guide does not install anything. LANBlue search and LANBrowsing comparisons and downloads work offline.
+To read the guides offline, extract the repository and open [docs/index.html](docs/index.html). Keep the rest of `docs/` alongside it. Selecting a guide does not install anything. LANBlue search and LANBrowsing comparisons and downloads work offline.
 
-Select **LANGuides** in the top bar to return home or choose **LANBlue** or **LANBrowsing** to switch guides. Each guide has its own navigation underneath. The monitor, sun and moon buttons select the system, light and dark themes. Both guides share your choice.
+Select **LANGuides** in the top bar to return home or choose a guide to switch sections. Each guide has its own navigation underneath. The monitor, sun and moon buttons select the system, light and dark themes. Your choice applies across the site.
 
 ## LANBlue
 
@@ -27,7 +27,7 @@ For contributors, [Writing for LANBlue](EDITORIAL.md) covers the article structu
 
 LANBlue starts with local guides and edited FAQ answers. **Include secureblue reference** adds the [Post-install checklist](docs/post-install/index.html), unchanged articles and all FAQ questions to navigation, listings and search. The choice travels with links inside LANBlue. Opening the guide from LANGuides starts with local content again. Direct links to reference topics still open the requested answer or article.
 
-I used AI to write both guides. I created LANBlue to share my own edits and quality-of-life improvements because I couldn’t submit reports about secureblue’s documentation. The secureblue originals remain credited to their authors.
+I started LANBlue to share fixes and quality-of-life tweaks because I couldn’t submit reports about secureblue’s documentation. Codex, an AI coding agent, wrote the guides, built the site and ran tests such as the [browser cache experiment](docs/lanbrowsing.html#cache-test). The secureblue originals remain credited to their authors.
 
 [Flatpak LANBlue](docs/articles/flatpak.html) opens the LANBlue guide. Choose **secureblue original** to read the full reviewed article offline. Each edited answer or step has its own switch. The original reflects the source date in the footer.
 
