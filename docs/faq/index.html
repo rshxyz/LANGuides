@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+    <head>
+        
+<meta charset="utf-8"/>
+<title>FAQ | LANBlue</title>
+<meta name="description" content="FAQ. Independent desktop documentation for secureblue.">
+<meta name="theme-color" content="#241f31">
+<meta name="color-scheme" content="dark light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="FAQ | LANBlue">
+<meta property="og:description" content="FAQ. Independent desktop documentation for secureblue.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LANBlue">
+<meta name="apple-mobile-web-app-title" content="LANBlue">
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+<link rel="manifest" href="../assets/manifest.webmanifest">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../assets/main.css">
+<link rel="stylesheet" href="../style.css">
+
+    </head>
+    <body id="top">
+        
+<header>
+    <nav id="site-menu" aria-label="Sections">
+        <ul>
+            <li ><a class="brand" href="../index.html"><img src="../assets/icons/favicon.svg" alt=""/>LANBlue</a></li>
+            
+            <li ><a href="../post-install/index.html">Post-install</a></li>
+            
+            <li aria-current="page"><a href="../faq/index.html">FAQ</a></li>
+            
+            <li ><a href="../articles/index.html">Articles</a></li>
+            
+            <li ><a href="../qol/index.html">QoL</a></li>
+            
+        </ul>
+        <span class="theme" role="radiogroup" aria-label="Color theme" hidden><label title="Use system theme"><input type="radio" name="theme" value="system" aria-label="Use system theme"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></svg></label><label title="Light mode"><input type="radio" name="theme" value="light" aria-label="Light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></label><label title="Dark mode"><input type="radio" name="theme" value="dark" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.4A9.2 9.2 0 0 1 9.6 3.2a9.2 9.2 0 1 0 11.2 11.2Z"/></svg></label></span>
+    </nav>
+</header>
+
+
+        
+
+        <main>
+            <div class="reader-bar"><a class="back" href="../index.html">← Back to Home</a></div>
+<article><h1 id="faq">FAQ</h1>
+<input type="search" id="filter" aria-label="Filter FAQ" placeholder="Filter 69 questions" hidden>
+<p id="no-answers" role="status" hidden>No matching questions.</p><div class="faq-group"><h2 id="project">Project information<a class="section-link" href="#project" aria-label="Copy link to Project information" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h2>
+<div class="answer"><h3 id="why-secureblue">Why secureblue?<a class="section-link" href="#why-secureblue" aria-label="Copy link to Why secureblue?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>secureblue is a collaborative effort to ship a maximally secure Linux operating system. It leverages <a href="https://github.com/containers/bootc">bootable container</a> technology to build on top of Fedora Atomic, avoiding the need to become a distro in the traditional sense. secureblue has benefitted massively by not being a distro, and instead shipping as bootable OCI container images. This has meant a ton of overhead is taken care of for us by Fedora. We don’t need general repos or packaging, except for a handful of specific packages (<a href="https://github.com/secureblue/Trivalent">Trivalent</a>, <a href="https://github.com/GrapheneOS/hardened_malloc">hardened_malloc</a>, etc). The Fedora Atomic ecosystem is also rich in tooling and automation (see: <a href="https://blue-build.org/">BlueBuild</a>), plus the backdrop of robust container technology that already exists. All of this has largely enabled us to focus our energy on improving secureblue's hardening and UX, developing <a href="https://github.com/secureblue/Trivalent">Trivalent</a>, and building out userspace SELinux policies.</p>
+</div><div class="answer"><h3 id="immutable">Is secureblue immutable?<a class="section-link" href="#immutable" aria-label="Copy link to Is secureblue immutable?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>"Immutable" is an old misnomer for atomic systems. It gives the impression that users can't modify or tinker with their system, which is not the case. While directories like <code>/usr</code> are mounted read-only by default, settings and configurations can be easily overridden with changes in <code>/etc</code>, which is not mounted read-only. This is in addition to the fact that <code>/usr</code> is mutated with every deployment that is staged and booted via any <code>rpm-ostree</code> operation (like upgrading, installing a new package, etc). As such, secureblue is not immutable.</p>
+</div><div class="answer"><h3 id="why-trust-secureblue">Why trust secureblue?<a class="section-link" href="#why-trust-secureblue" aria-label="Copy link to Why trust secureblue?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>secureblue uses several complementary mechanisms to protect against a variety of supply chain attack vectors, including vectors like rogue maintainers and theft of maintainer signing keys. For more information on these mechanisms, see the Build Architecture <a href="../articles/build-architecture.html">article</a>.</p>
+</div><div class="answer"><h3 id="comms">What are the official secureblue communication channels?<a class="section-link" href="#comms" aria-label="Copy link to What are the official secureblue communication channels?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>The secureblue <a href="https://bsky.app/profile/secureblue.dev">Bluesky account</a>, GitHub <a href="https://github.com/secureblue/secureblue/releases">release notes</a>, and <a href="mailto:secureblueadmin@proton.me">official email account</a> are the only official secureblue communication channels. Do not send support or information requests to this email. All other accounts and communications are not official secureblue communications.</p>
+</div><div class="answer"><h3 id="qubes">What is the difference between Qubes OS and secureblue?<a class="section-link" href="#qubes" aria-label="Copy link to What is the difference between Qubes OS and secureblue?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>Qubes OS is a security-oriented desktop operating system based on Fedora Linux and the Xen hypervisor for those who want to use virtualization to isolate and compartmentalize. You can use and make templates to run various operating systems inside of "qubes". Isolation between different qubes is significantly stronger than the isolation between apps in traditional desktop operating systems, so Qubes OS can fill certain security needs better than secureblue. For example, untrusted files can only compromise the qube that the file is opened in.</p>
+<p>secureblue is a Linux operating system with known security holes filled and proactive exploit mitigations in place. Virtualization <a href="#libvirt">works on secureblue</a>, but is not its focus. secureblue lacks <a href="https://www.qubes-os.org/doc/">several virtualization features</a> that Qubes OS has. secureblue also places emphasis on usability, while Qubes OS is considered by many to have a steep learning curve.</p>
+<p>There <a href="https://github.com/QubesOS/qubes-issues/issues/9755">is interest</a> for a secureblue template in Qubes OS, but secureblue relies on Wayland which Qubes OS does <a href="https://github.com/QubesOS/qubes-issues/issues/3366">not yet support</a>.</p>
+</div><div class="answer"><h3 id="upstream">Why not upstream your changes?<a class="section-link" href="#upstream" aria-label="Copy link to Why not upstream your changes?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>When possible, we do upstream our changes. In particular, we have contributed several findings and fixes to KDE. However, it's important to note that many of the changes we make are not possible to upstream, generally due to upstream not desiring them. This is for good reason. Many of the changes secureblue makes will necessarily break someone’s use case by default. Otherwise, secureblue could just submit all of our changes upstream to Fedora. Take AppImage support as an example. AppImages depend on the suid-root, deprecated, unmaintained fuse2 interface. They also encourage users to follow the security antipattern of downloading and executing binaries from the browser. Yet, since AppImages are widely used, Fedora can’t remove support for them. secureblue is willing to make these kinds of changes by default to improve security, with mechanisms available for users to re-enable support if needed for their use cases.</p>
+</div><div class="answer"><h3 id="script">Is this an install script?<a class="section-link" href="#script" aria-label="Copy link to Is this an install script?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>No. secureblue is not an install script, nor an add-on to a Fedora installation, nor a distro in the traditional sense. It is a set of <a href="https://github.com/containers/bootc">bootable container</a> images shipped via GitHub's container registry. These images are rebuilt daily and pushed to GitHub's container registry. These images are then pulled in by <code>rpm-ostree</code>, which stages updates as a pending deployment for the next boot. To view information about your current local deployments and remotes, run <code>rpm-ostree status</code>.</p>
+</div><div class="answer"><h3 id="feature-request">Another security project has a feature that's missing in secureblue, can you add it?<a class="section-link" href="#feature-request" aria-label="Copy link to Another security project has a feature that&#x27;s missing in secureblue, can you add it?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>First, check our <a href="https://secureblue.dev/features">features list</a> to see whether it already lists an equivalent or better feature. If it doesn't, open a new <a href="https://github.com/secureblue/secureblue/issues">GitHub issue</a>.</p>
+</div><div class="answer"><h3 id="releases">How do I get notified of new releases?<a class="section-link" href="#releases" aria-label="Copy link to How do I get notified of new releases?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>To subscribe to release notifications, on the secureblue GitHub page, click "Watch", and then "Custom", and select Releases like so:</p>
+<p><img loading="lazy" alt="GitHub screenshot" src="../assets/release-notifications.png" /></p>
+<p>If you prefer to use an Atom feed, supported by many RSS clients, you can use the <a href="https://github.com/secureblue/secureblue/releases.atom">feed provided by GitHub</a>.</p>
+</div><div class="answer"><h3 id="release-content">What do the GitHub releases involve?<a class="section-link" href="#release-content" aria-label="Copy link to What do the GitHub releases involve?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>Substantial testing for new changes is done in the <code>staging</code> and <code>next</code> branches. However, once a commit is merged into <code>live</code>, a new set of builds is immediately generated and deployed. As such, the GitHub releases are an informational measure to track progress and communicate changes to users. This is only the case for the secureblue main repo, it isn't the case for Trivalent. For Trivalent, GitHub releases correspond to RPM releases to the RPM repo.</p>
+</div><div class="answer"><h3 id="new-images">Will secureblue add images for another DE?<a class="section-link" href="#new-images" aria-label="Copy link to Will secureblue add images for another DE?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>Secureblue will consider adding new images for an additional desktop environment if it meets the following criteria:</p>
+<ol>
+<li>There must be an upstream <a href="https://forge.fedoraproject.org/atomic-desktops">Fedora Atomic Desktop</a> bootable container image for the DE.</li>
+<li>The DE must support Wayland.</li>
+<li>It must be possible to run the DE with Xwayland entirely disabled.</li>
+<li>The DE must properly secure privileged Wayland protocols such as screencopy.</li>
+</ol>
+<hr>
+
+</div></div><div class="faq-group"><h2 id="system">System information<a class="section-link" href="#system" aria-label="Copy link to System information" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h2>
+<div class="answer"><h3 id="flatpak">Why is Flatpak included? Should I use Flatpak? <small class="edition">LANBlue</small><a class="section-link" href="#flatpak" aria-label="Copy link to Why is Flatpak included? Should I use Flatpak? LANBlue" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3><div class="versions" role="radiogroup" aria-labelledby="flatpak">
+<label><input type="radio" name="version-flatpak" value="lanblue" autocomplete="off" checked>LANBlue</label>
+<label><input type="radio" name="version-flatpak" value="original" autocomplete="off">secureblue original</label>
+</div>
+<div class="lanblue-copy"><blockquote>
+<p><strong>Tip</strong> · Learn how to <a href="../articles/flatpak.html#how-do-i-install-apps-from-flathub">install apps from Flathub</a> or <a href="../articles/flatpak.html#how-do-i-enable-the-full-flathub-catalog">enable the full catalog</a>.</p>
+</blockquote></div>
+<p>Consult our <a href="../articles/flatpak.html">Flatpak article</a>.</p>
+</div><div class="answer"><h3 id="electron">Should I use Electron apps? Why don't they work well with hardened_malloc?<a class="section-link" href="#electron" aria-label="Copy link to Should I use Electron apps? Why don&#x27;t they work well with hardened_malloc?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>For Electron apps like Signal, Slack, FreeTube, Element, VSCode, Discord, etc., consult this <a href="https://github.com/secureblue/secureblue/issues/193#issuecomment-1953323680">discussion</a>.</p>
+</div><div class="answer"><h3 id="firejail">Should I use Firejail?<a class="section-link" href="#firejail" aria-label="Copy link to Should I use Firejail?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p><a href="https://madaidans-insecurities.github.io/linux.html#firejail">No</a>, use <code>bubblejail</code> if there's no Flatpak available for an app that you want to sandbox.</p>
+</div><div class="answer"><h3 id="new-key">Why am I being asked to enroll a Secure Boot key?<a class="section-link" href="#new-key" aria-label="Copy link to Why am I being asked to enroll a Secure Boot key?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>As part of a move to unify our supply chain, secureblue moved to our own kernel signing system. This was done for both practical and security advantages, and paved the way towards further kernel security improvements in the future. This change included a transition to a new secureblue Secure Boot key. You must enroll this new key to prevent issues when loading kernel modules:</p>
+<pre><code>ujust enroll-secureblue-secure-boot-key
+</code></pre>
+</div><div class="answer"><h3 id="brew">Why does secureblue include Homebrew?<a class="section-link" href="#brew" aria-label="Copy link to Why does secureblue include Homebrew?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>Homebrew is a cross-platform package manager, originally for macOS, that allows users on Atomic systems to install CLI tools without layering and rebooting their system. It also brings with it a recent <a href="https://github.com/trailofbits/publications/blob/master/reviews/2023-08-28-homebrew-securityreview.pdf">independent security audit</a> and subsequent <a href="https://github.com/Homebrew/brew.sh/blob/master/_posts/2024-07-30-homebrew-security-audit.md?plain=1#L24">actions</a> taken in response to security findings uncovered by that audit.</p>
+<p>For additional security, secureblue sets up Homebrew with <a href="https://codeberg.org/HastD/brew-proxy">brew-proxy</a>. This means that the Homebrew installation (at <code>/home/linuxbrew</code>) is owned by a dedicated <code>linuxbrew</code> user, and <code>brew</code> commands run by other users are mediated by a DBus service that checks whether the user is authorized to run the command and runs them as the <code>linuxbrew</code> user if so. This process is mostly transparent to the user, except that many commands (such as <code>brew install</code>) will trigger an authentication prompt. This ensures two things:</p>
+<ol>
+<li>The Homebrew installation, including Homebrew-installed packages and <code>brew</code> itself, can only be modified by authorized users.</li>
+<li>Homebrew package install scripts, which in principle can execute arbitrary Ruby code, run in an isolated environment with no access to user home directories.</li>
+</ol>
+<p>Note that this does <em>not</em> affect the security of programs installed via Homebrew; these are publicly accessible executables on the system (like programs in <code>/usr/bin</code>), and are not sandboxed unless sandboxing is provided by some other means.</p>
+</div><div class="answer"><h3 id="linux-hardened">Does secureblue use "linux-hardened"?<a class="section-link" href="#linux-hardened" aria-label="Copy link to Does secureblue use &quot;linux-hardened&quot;?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>"linux-hardened" is the brand name for a specific set of kernel patches and builds on top of the mainline kernel, used by some distributions. secureblue doesn't use this kernel. Instead, we apply runtime configuration changes on top of our own Fedora-based kernel <a href="https://github.com/secureblue/kernel">build</a>. In the future, we plan to incorporate the <a href="https://github.com/edera-dev/linux-openpax">OpenPAX patches</a>.</p>
+<p>There are some important ways in which our kernel is preferable to linux-hardened. For example, linux-hardened completely disables <a href="../articles/userns.html">unprivileged user namespaces</a>. This means that to use Flatpaks or Chromium-based browsers, <a href="https://en.wikipedia.org/wiki/Setuid">suid-root</a> binaries are required. This is a significant security degradation. secureblue on the other hand implements SELinux-confined unprivileged user namespaces, restricting them by default but allowing them for Flatpaks and Trivalent to enable their operation without suid-root.</p>
+</div><div class="answer"><h3 id="upgrade-size">Why are upgrades so large?<a class="section-link" href="#upgrade-size" aria-label="Copy link to Why are upgrades so large?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>This is an issue with rpm-ostree image-based systems generally, and not specific to secureblue. Ideally, upgrades would come in the form of a zstd-compressed container diff, but it's not there yet. Check out <a href="https://github.com/coreos/rpm-ostree/issues/4012">this upstream issue</a> for more information.</p>
+<hr>
+
+</div></div><div class="faq-group"><h2 id="usage">Usage<a class="section-link" href="#usage" aria-label="Copy link to Usage" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h2>
+<div class="answer"><h3 id="update">How do I update the system?<a class="section-link" href="#update" aria-label="Copy link to How do I update the system?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>All system updates are automatic, running on at least a daily cadence. This includes automatic updates for rpm-ostree, Homebrew, Flatpak, and Podman. If the system is over 1 week out of date (for example in the event of update failures), you will be notified and told how to manually upgrade.</p>
+<p>If you need to update your system manually, for example after a severe CVE is patched, run <code>ujust update-system</code>. To see whether an update is already staged for the next boot, run <code>rpm-ostree status</code>. More information can be found in the <a href="https://coreos.github.io/rpm-ostree/administrator-handbook/#administering-an-rpm-ostree-based-system">rpm-ostree administrator documentation</a>.</p>
+</div><div class="answer"><h3 id="disable-update">How do I disable automatic updates?<a class="section-link" href="#disable-update" aria-label="Copy link to How do I disable automatic updates?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<div class="alert caution">
+    <p>
+        <em>
+            <svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true" class="caution">
+
+                    <path d="M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>
+
+            </svg>
+            Caution
+        </em>
+    </p>
+
+            <p>
+                Disabling automatic updates is a security degradation. You will no longer automatically receive security updates.
+            </p>
+
+</div>
+
+<ul>
+<li><code>systemctl disable rpm-ostreed-automatic.timer</code> disables automatic system updates. To update manually, run <code>ujust update-system</code>.</li>
+<li>If you are on a UKI image (<a href="https://github.com/secureblue/secureblue/blob/live/uki/README.md">experimental</a>) <code>systemctl disable bootc-upgrade.timer</code>, To update manually, run <code>ujust update-system</code>.</li>
+<li>Flatpak updates are handled by Bazaar. You can disable this in Preferences.</li>
+<li><code>systemctl disable --global brew-upgrade.timer brew-update.timer</code> disables automatic Homebrew updates. To update manually, run <code>brew update &amp;&amp; brew upgrade</code>.</li>
+<li><code>systemctl disable podman-auto-update.timer</code> and <code>systemctl disable --global podman-auto-update.timer</code> disable automatic Podman container updates for system and user containers, respectively. To update manually, use <code>podman update</code> on your containers.</li>
+</ul>
+</div><div class="answer"><h3 id="update-notifications">Why am I receiving so many vulnerability patch notifications?<a class="section-link" href="#update-notifications" aria-label="Copy link to Why am I receiving so many vulnerability patch notifications?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>Notifications are issued when the system detects kernel updates, Trivalent updates, and any other package updates that fix a <a href="https://en.wikipedia.org/wiki/Common_Vulnerabilities_and_Exposures">CVE</a>. All kernel updates trigger a notification because all kernel updates contain bugfixes, and <a href="http://www.kroah.com/log/blog/2026/01/02/linux-kernel-security-work/">all kernel bugs are security bugs</a>. All Trivalent updates trigger a notification because Trivalent updates are pushed when Chromium CVEs are patched upstream.</p>
+<p>To check which packages triggered a vulnerability patch notification, check <code>rpm-ostree status --verbose</code> and <code>rpm-ostree db diff</code>. Note that the quantity and frequency of these notifications is not an indication of a higher rate of security issues. On the contrary, these are security issues which would face any desktop linux system. Unlike those systems however, secureblue ensures that the user is promptly informed when any security-relevant patch is available.</p>
+</div><div class="answer"><h3 id="module-whitelist">How do I whitelist a module?<a class="section-link" href="#module-whitelist" aria-label="Copy link to How do I whitelist a module?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>secureblue prevents <a href="https://github.com/secureblue/secureblue/blob/live/files/system/usr/lib/modprobe.d/secureblue.conf">numerous modules</a> from loading to reduce attack surface. If there's a particular module you need, run <code>ujust override-enable-module mod_name</code>. To undo this, run <code>ujust override-reset-module mod_name</code>.</p>
+</div><div class="answer"><h3 id="software">How do I install software?<a class="section-link" href="#software" aria-label="Copy link to How do I install software?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>First, check if it's already installed using <code>rpm -qa | grep search-string</code>.
+There are several ways to install software on secureblue: Flatpak, Homebrew,
+rpm-ostree layering, and containers.</p>
+<h4 id="flatpak_1">Flatpak</h4>
+<p>For GUI applications, you can install the Flatpak app if available using Bazaar
+or <code>flatpak install</code>. You can search <a href="https://flathub.org">Flathub</a> either in a web browser or via
+Bazaar's interface.</p>
+<p>Note that secureblue configures Flatpak so that only <a href="https://docs.flathub.org/docs/for-users/verification">verified apps</a> are
+available by default. You can add the unfiltered Flathub remote with <code>ujust
+set-flathub-unfiltered on</code>. Be careful when installing unverified apps, as they
+are packaged by unvetted third parties and are not endorsed by the developer of
+the software itself.</p>
+<h4 id="homebrew">Homebrew</h4>
+<p>Many CLI packages can be installed via <a href="https://brew.sh/">Homebrew</a> using <code>brew install</code>. You can
+discover available Homebrew formulae at <a href="https://formulae.brew.sh">this link</a> or using
+<code>brew search</code>. See <a href="#brew">this FAQ item</a> for more details on secureblue's
+Homebrew setup.</p>
+<h4 id="rpm-ostree-layering">rpm-ostree layering</h4>
+<p>If a package isn't available via Flatpak or Homebrew, or if a package requires
+greater system integration, <code>rpm-ostree install</code> can be used to layer RPM packages
+directly into your subsequent deployments.</p>
+<div class="alert note">
+    <p>
+        <em>
+            <svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true" class="note">
+
+                    <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>
+
+            </svg>
+            Note
+        </em>
+    </p>
+
+            <p>
+                This option is not available on the <a href="https://github.com/secureblue/secureblue/blob/live/uki/README.md">experimental UKI images</a>.
+            </p>
+
+</div>
+
+<p>Instructions you find online for installing RPM packages may need to be modified for image-based systems like secureblue and Fedora Atomic. In particular:</p>
+<ul>
+<li>If you need to install a third-party repository, download the <code>.repo</code> file
+  and install it to <code>/etc/yum.repos.d</code>. Make sure you trust any third-party
+  repositories you add in this way.</li>
+<li>Use <code>rpm-ostree install</code> instead of <code>dnf install</code> to install packages.</li>
+<li>Reboot after installing to apply the changes.</li>
+</ul>
+<h4 id="containers">Containers</h4>
+<p>User namespaces for containers are <a href="#container-userns">disabled by default</a> in
+secureblue, but if you enable them, you can run software from a container using
+<a href="https://podman.io/">Podman</a> or a wrapper around Podman such as
+<a href="#distrobox-assemble">Distrobox</a> or Toolbox. You may need to adjust
+secureblue's <a href="#container-policy">container policy</a> to allow a container to run.</p>
+</div><div class="answer"><h3 id="vpn">How do I set up a VPN?<a class="section-link" href="#vpn" aria-label="Copy link to How do I set up a VPN?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>VPN providers vary widely in how their applications are made available. <a href="#software">See
+above</a> for general advice on how to install software on secureblue.</p>
+<p>Alternatively, you can download a WireGuard profile config from your VPN
+provider's website and import it via the system network settings menu. Below
+are the steps for GNOME.</p>
+<ol>
+<li>Navigate to the "Network" tab in GNOME settings.
+<img loading="lazy" alt="Gnome Settings screenshot" src="../assets/gnome-settings-vpn-step1.png" /></li>
+<li>Click the "+" button to add a new VPN connection.
+<img loading="lazy" alt="Gnome Settings screenshot" src="../assets/gnome-settings-vpn-step2.png" /></li>
+<li>Click "Import from file..." and use the file chooser to select the VPN config file you downloaded from your VPN provider.
+<img loading="lazy" alt="Gnome Settings screenshot" src="../assets/gnome-settings-vpn-step3.png" /></li>
+<li>Click the "Add" button, and your VPN will now be accessible through the system network settings.
+<img loading="lazy" alt="Gnome Settings screenshot" src="../assets/gnome-settings-vpn-step4.png" /></li>
+</ol>
+<div class="alert note">
+    <p>
+        <em>
+            <svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true" class="note">
+
+                    <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>
+
+            </svg>
+            Note
+        </em>
+    </p>
+
+            <p>
+                If you get an error that says "Cannot Import VPN", that is likely because the name of the WireGuard configuration file is too long. GNOME Settings will only accept WireGuard configuration files with filenames 15 characters or less.
+            </p>
+
+</div>
+
+</div><div class="answer"><h3 id="gaming">How is gaming on secureblue?<a class="section-link" href="#gaming" aria-label="Copy link to How is gaming on secureblue?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>Broadly speaking, gaming support on secureblue is similar to gaming on mainstream desktop Linux distros such as Fedora: if a game can be run on desktop Linux, you should be able to run it on secureblue.</p>
+<p>However, some hardening is enabled by default that may need to be disabled for certain games to run. For example, many games require <a href="#xwayland">Xwayland</a> to be enabled, some games require <a href="#anticheat">anticheat support</a>, and 32-bit programs require <a href="../articles/kargs.html#32bit">enabling 32-bit support</a>.</p>
+<p>Additionally, some kernel arguments have a negative performance impact. The most impactful for multithreaded games is <a href="#smt">disabling SMT</a>. A few other kernel arguments have a negative performance impact but those are much more minor.</p>
+</div><div class="answer"><h3 id="steam">How do I install Steam?<a class="section-link" href="#steam" aria-label="Copy link to How do I install Steam?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>There is no secure way to install Steam, and Steam itself has numerous security issues. That said, if you want to install Steam, the Flatpak is recommended despite it being unverified, since at least you benefit from the external sandboxing that Flatpak provides.</p>
+<p>To do so, you need to:</p>
+<ol>
+<li>Enable 32bit support:
+<br/><code>rpm-ostree kargs --delete-if-present="ia32_emulation=0"</code></li>
+<li>Enable Xwayland:
+<br/><code>ujust set-xwayland on</code></li>
+<li>Reboot to apply the changes from steps 1 and 2:
+<br/><code>systemctl reboot</code></li>
+<li>Enable Flathub unfiltered (allows unverified Flatpaks):
+<br/><code>ujust set-flathub-unfiltered on</code></li>
+<li>Install the Steam Flatpak:
+<br/><code>flatpak install -y --user flathub com.valvesoftware.Steam</code></li>
+<li>Drop the <code>hardened_malloc</code> override from the Steam Flatpak:
+<br/><code>flatpak override --user --unset-env=LD_PRELOAD --nofilesystem=host-os com.valvesoftware.Steam</code></li>
+</ol>
+<p>Additionally, if you've used the <code>flatpak-permissions-lockdown</code> command, you'll need to override it by granting access to networking, IPC, XWayland, PulseAudio, multiarch, and per-application shared memory:
+<br/><code>flatpak override --user --share=network --share=ipc --socket=x11 --socket=pulseaudio --allow=multiarch --allow=per-app-dev-shm com.valvesoftware.Steam</code></p>
+<p>Note that to use controllers, you must also grant <code>device=input</code>. Games with anti-cheats will likely require granting <code>allow=devel</code> alongside the steps below.</p>
+<p>If your games are installed on an external drive, you may also need to <a href="#external-drives">label
+external drives</a>.</p>
+</div><div class="answer"><h3 id="anticheat">How do I enable anti-cheat support?<a class="section-link" href="#anticheat" aria-label="Copy link to How do I enable anti-cheat support?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<div class="alert note">
+    <p>
+        <em>
+            <svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true" class="note">
+
+                    <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>
+
+            </svg>
+            Note
+        </em>
+    </p>
+
+            <p>
+                Kernel-level anti-cheat solutions are generally unsupported on desktop Linux.
+            </p>
+
+            <p>
+                You may want to search <a href="https://areweanticheatyet.com">Are We Anti-Cheat Yet</a> if a game doesn&#39;t work.
+            </p>
+
+</div>
+
+<p>Anti-cheat solutions typically require process tracing (ptrace) to work: the ability to monitor syscalls (and other signals) from other processes. Secureblue controls ptrace permissions with a combination of two Linux security modules: <a href="https://www.kernel.org/doc/html/latest/admin-guide/LSM/Yama.html">Yama</a> and SELinux. By default, secureblue doesn't allow ptrace attachment at all.</p>
+<p>The command <code>ujust set-ptrace</code> (alias <code>ujust set-anticheat-support</code>) allows switching between three levels of ptrace access permissions:</p>
+<ul>
+<li>Disabled: The default. No processes can use ptrace; this breaks anti-cheat software.</li>
+<li>Enabled: This enables "restricted" ptrace, which allows parent processes to ptrace-attach to child processes, enabling some anti-cheat solutions to work.</li>
+<li>Container-only: This enables restricted ptrace, but only inside <a href="#container-userns">container images</a>. You can use this mode, for example, if you're using a <a href="#distrobox-assemble">Distrobox</a> to run a game that needs anti-cheat support.</li>
+</ul>
+</div><div class="answer"><h3 id="libvirt">How do I run virtual machines? <small class="edition">LANBlue</small><a class="section-link" href="#libvirt" aria-label="Copy link to How do I run virtual machines? LANBlue" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3><div class="versions" role="radiogroup" aria-labelledby="libvirt">
+<label><input type="radio" name="version-libvirt" value="lanblue" autocomplete="off" checked>LANBlue</label>
+<label><input type="radio" name="version-libvirt" value="original" autocomplete="off">secureblue original</label>
+</div>
+<div class="lanblue-copy"><blockquote>
+<p><strong>Tip</strong> · If the system connection fails the first time you open Virtual Machine Manager, <a href="../qol/virtual-machines.html">connect to the user session and stop automatic retries</a>.</p>
+</blockquote></div>
+<p><a href="https://libvirt.org/index.html">Libvirt</a>, <a href="https://www.qemu.org/">QEMU</a>, the
+<a href="https://libvirt.org/drvqemu.html">libvirt KVM/QEMU drivers</a>, and
+<a href="https://virt-manager.org/">virt-manager</a> (also called "Virtual Machine
+Manager") are preinstalled on secureblue desktop images. You can run VMs in
+virt-manager using either the QEMU user session or the QEMU system session.</p>
+<p>The QEMU user session can be set up in virt-manager by clicking on "Add
+connection" in the "File" menu and selecting "QEMU/KVM User Session" as the
+hypervisor. The user session runs as an unprivileged user and works for most
+simple use-cases; however, it does not support certain advanced features such
+as some more complex networking setups.</p>
+<p>The QEMU system session requires connecting to privileged
+<a href="https://libvirt.org/daemons.html">libvirt daemons</a>, which must be enabled
+first. To enable the libvirt modular daemons (which is recommended over using
+the legacy monolithic <code>libvirtd</code> daemon), you can run the command
+<code>ujust set-libvirt-daemons</code>. Connecting to the QEMU system session requires
+authenticating as an administrator.</p>
+<div class="alert caution">
+    <p>
+        <em>
+            <svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true" class="caution">
+
+                    <path d="M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>
+
+            </svg>
+            Caution
+        </em>
+    </p>
+
+            <p>
+                Some online guides suggest adding your user to the <code>libvirt</code> group to avoid having to authenticate when connecting to the QEMU system session. It is strongly recommended that you do <strong>not</strong> do this, as unrestricted access to the libvirt socket can be exploited to gain root access.
+            </p>
+
+</div>
+
+</div><div class="answer"><h3 id="fonts">How do I install additional fonts?<a class="section-link" href="#fonts" aria-label="Copy link to How do I install additional fonts?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>You can either layer fonts with <code>rpm-ostree install</code> (if they're packaged as an RPM) or add them to your user's local font directory at <code>$HOME/.local/share/fonts</code>.</p>
+<p>If you install fonts in <code>$HOME/.local/share/fonts</code>, it is recommended to run the following command afterward to ensure the fonts have the correct SELinux labels:</p>
+<pre><code>restorecon -Rv $HOME/.local/share/fonts
+</code></pre>
+</div><div class="answer"><h3 id="printing">How do I enable printing?<a class="section-link" href="#printing" aria-label="Copy link to How do I enable printing?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>To enable printing using <a href="https://en.wikipedia.org/wiki/CUPS">CUPS</a>, run <code>ujust set-cups on</code>. Note that this enables printing support, but still leaves printer discovery disabled for security reasons. The CUPS printer discovery service increases attack surface significantly and has a recent history of <a href="https://www.redhat.com/en/blog/red-hat-response-openprinting-cups-vulnerabilities">severe vulnerabilities</a>.</p>
+</div><div class="answer"><h3 id="container-userns">Why am I unable to start containers?<a class="section-link" href="#container-userns" aria-label="Copy link to Why am I unable to start containers?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>Software such as Podman and Distrobox need to be able to create user namespaces to work without root. The privilege to do so is denied by default in secureblue, but can be granted by running the following command:</p>
+<pre><code>ujust set-container-userns on
+</code></pre>
+<p>Trying to start a container without first enabling the ability toggled by the ujust above will result in an <code>OCI permission denied</code> error, but beware that enabling it results in a security degradation. Consult our <a href="../articles/userns.html">user namespaces article</a> for more details.</p>
+</div><div class="answer"><h3 id="container-policy">How do I allow a specific container to be run?<a class="section-link" href="#container-policy" aria-label="Copy link to How do I allow a specific container to be run?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>Podman uses a <a href="https://github.com/containers/image/blob/main/docs/containers-policy.json.5.md">container policy</a> to determine which container images are allowed to run. Secureblue sets this policy to reject container images by default, while allowing a short list of images as long as they pass a signature verification requirement.</p>
+<p>When an image is rejected by policy, it produces an error message along the lines of:</p>
+<blockquote>
+<p>Source image rejected: Running image [...] is rejected by policy.</p>
+</blockquote>
+<p>To customize the container policy, copy the default policy in <code>/usr/share/containers</code> to <code>/etc/containers</code>:</p>
+<pre><code class="language-sh">run0 -i cp /usr/share/containers/policy.json /etc/containers/policy.json
+</code></pre>
+<p>You can then use <a href="https://docs.podman.io/en/latest/markdown/podman-image-trust.1.html"><code>podman image trust</code></a> to manage the policy. For example, to allow all images from <code>registry.fedoraproject.org/fedora</code> to run without signature verification, you can run</p>
+<pre><code class="language-sh">run0 -i podman image trust set --signature-policy /etc/containers/policy.json \
+    -t accept registry.fedoraproject.org/fedora
+</code></pre>
+<p>To customize the policy for the current user only, instead run:</p>
+<pre><code class="language-sh">mkdir -p ~/.config/containers
+cp /usr/share/containers/policy.json ~/.config/containers/policy.json
+</code></pre>
+<p>Then, you can edit <code>~/.config/containers/policy.json</code>, either manually or with <code>podman image trust</code>. Be aware that any configuration at <code>~/.config/containers/policy.json</code> will override the entire system config for the current user.</p>
+<p>To reset container policy to the system default, run:</p>
+<pre><code class="language-sh">rm -f ~/.config/containers/policy.json
+run0 -i rm -f /etc/containers/policy.json
+</code></pre>
+</div><div class="answer"><h3 id="unconfined-userns">How do I enable userns for other apps?<a class="section-link" href="#unconfined-userns" aria-label="Copy link to How do I enable userns for other apps?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>The following command will toggle the ability of processes in the unconfined SELinux domain to create user namespaces:</p>
+<pre><code>ujust set-unconfined-userns on
+</code></pre>
+<p>This is necessary for any apps that require this feature, such as <a href="https://en.wikipedia.org/wiki/Electron_(software_framework)">Electron</a> apps or most web browsers other than Trivalent. However, be aware that enabling this is a security degradation. See our <a href="../articles/userns.html">user namespaces article</a> for more details.</p>
+</div><div class="answer"><h3 id="safe-pdfs">How do I manage potentially dangerous files or attachments?<a class="section-link" href="#safe-pdfs" aria-label="Copy link to How do I manage potentially dangerous files or attachments?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>The program <a href="https://dangerzone.rocks/">Dangerzone</a> is designed to sanitize potentially dangerous PDFs, office documents, or images in a sandboxed environment. To enable Dangerzone, run:</p>
+<pre><code>ujust enable-dangerzone
+</code></pre>
+<p>Note that this comes with a security trade-off: it requires enabling <a href="#container-userns">container-domain user namespaces</a> and <a href="#anticheat">container-only restricted ptrace</a>, allowing container processes to ptrace-attach to child processes. Dangerzone runs Podman under the hood, and requires <a href="https://gvisor.dev/">gVisor</a> to run document processing workloads in an isolated sandbox, <a href="https://gvisor.dev/blog/2024/09/23/safe-ride-into-the-dangerzone/">which needs Linux's ptrace subsystem to intercept system calls</a>.</p>
+</div><div class="answer"><h3 id="bluetooth">Why are Bluetooth kernel modules disabled? How do I enable them?<a class="section-link" href="#bluetooth" aria-label="Copy link to Why are Bluetooth kernel modules disabled? How do I enable them?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>Bluetooth has a long and consistent history of security issues. However, if you still need it, run:</p>
+<pre><code>ujust set-bluetooth-modules on
+</code></pre>
+</div><div class="answer"><h3 id="webcam">How do I disable webcam kernel modules?<a class="section-link" href="#webcam" aria-label="Copy link to How do I disable webcam kernel modules?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>You can disable webcam kernel modules by running the following:</p>
+<pre><code>ujust set-webcam-modules off
+</code></pre>
+<p>Note that this requires a reboot.</p>
+</div><div class="answer"><h3 id="distrobox-assemble">How do I provision signed Distroboxes?<a class="section-link" href="#distrobox-assemble" aria-label="Copy link to How do I provision signed Distroboxes?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<pre><code>ujust distrobox-assemble
+</code></pre>
+<p>Note that Distrobox is not a security tool. It focuses on <a href="https://distrobox.it/#security-implications">integration, not isolation</a>, and <a href="https://github.com/89luca89/distrobox/issues/28">there are no plans to change this</a>.</p>
+</div><div class="answer"><h3 id="customization">How do I customize secureblue?<a class="section-link" href="#customization" aria-label="Copy link to How do I customize secureblue?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>If you want to add your own customizations on top of secureblue that go beyond installing packages, unless you are <a href="https://secureblue.dev/contributing">contributing</a>, you are advised strongly against forking. Instead, create a repo for your own image by using the <a href="https://github.com/blue-build/template">BlueBuild template</a>, then change your <code>base-image</code> to a secureblue image. This allows you to apply your customizations to secureblue in a concise and maintainable way, without the need to constantly sync with upstream. For secureblue development purposes, forking then <a href="https://secureblue.dev/contributing#building-ga">building with GitHub Actions</a> is the recommended approach.</p>
+</div><div class="answer"><h3 id="adding-repos">How do I add a repo?<a class="section-link" href="#adding-repos" aria-label="Copy link to How do I add a repo?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>The process of adding a repository to secureblue is the same as <a href="https://docs.fedoraproject.org/en-US/quick-docs/adding-or-removing-software-repositories-in-fedora/#_for_fedora_41_or_later_dnf_5">on Fedora</a>.</p>
+</div><div class="answer"><h3 id="install-codecs">How do I install proprietary codecs?<a class="section-link" href="#install-codecs" aria-label="Copy link to How do I install proprietary codecs?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>There is no need, they are already included in the image.</p>
+</div><div class="answer"><h3 id="kde-connect">How do I install KDE Connect?<a class="section-link" href="#kde-connect" aria-label="Copy link to How do I install KDE Connect?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>You can install <code>kde-connect</code> by running <code>rpm-ostree install kde-connect</code> and then rebooting. After you do that, you have to permanently enable the 'kdeconnect' service in the firewall configuration in order for devices to recognize and be recognizable via KDE Connect.</p>
+</div><div class="answer"><h3 id="change-de">How do I change my DE?<a class="section-link" href="#change-de" aria-label="Copy link to How do I change my DE?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>Choose whatever you like from the <a href="https://secureblue.dev/images">available options</a> by running <code>ujust rebase-secureblue</code>.</p>
+</div><div class="answer"><h3 id="enable-kernel-modules">How do I enable kernel modules?<a class="section-link" href="#enable-kernel-modules" aria-label="Copy link to How do I enable kernel modules?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>Some functionality requires you to enable extra kernel modules that are disabled by default in secureblue. Modules can be enabled by running <code>ujust override-enable-module</code>. For instance, mounting SMB shares requires the <code>cifs</code> and <code>netfs</code> kernel modules. To load them, simply run <code>ujust override-enable-module cifs</code> and <code>ujust override-enable-module netfs</code> then reboot.</p>
+</div><div class="answer"><h3 id="pwa">How do I install an app as a PWA?<a class="section-link" href="#pwa" aria-label="Copy link to How do I install an app as a PWA?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>It is recommended to install apps whose clients would otherwise use Electron, such as Discord, Spotify, Element, YouTube, etc. as a PWA on Trivalent. Consult the <a href="https://support.google.com/chrome/answer/9658361">Google Chrome support page</a> for instructions on installing a PWA.</p>
+</div><div class="answer"><h3 id="configure-grub">How do I configure GRUB?<a class="section-link" href="#configure-grub" aria-label="Copy link to How do I configure GRUB?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>As of Fedora 41, GRUB configuration is now <a href="https://discussion.fedoraproject.org/t/etc-default-grub-is-missing-on-silverblue-41-fresh-install/135344/3">static</a> for Atomic desktops, not dynamic <sup>(<a href="https://discussion.fedoraproject.org/t/etc-default-grub-is-missing-on-silverblue-41-fresh-install/135344/23">why?</a>)</sup>. This means that changes to the main config file at <code>/boot/grub2/grub.cfg</code> are expected to come from upstream, not from manual configuration or tools like <code>grub2-mkconfig</code>. However, <code>/boot/grub2/grub.cfg</code> contains two if statements that check if files <code>/boot/grub2/user.cfg</code> and/or <code>/boot/grub2/console.cfg</code> exist and will then load in any manual configuration made in these files. <code>user.cfg</code> is intended for general configuration, whereas <code>console.cfg</code> is intended for graphics related configuration, however you can use either file for either purpose or use one for both if you wish. You can find information about manual grub configuration <a href="https://wiki.archlinux.org/title/GRUB#Custom_grub.cfg">here</a>.</p>
+<p>Please note, the instructions provided by the Arch Wiki article for manually adding a menu entry for Windows are incorrect. The Wiki states you need to provide a <code>hints_string</code> as a parameter for the <code>search</code> function, however this is not required and will cause GRUB to error. You only need to provide the UUID for the partition that holds the Windows boot EFI file.</p>
+</div><div class="answer"><h3 id="thumbnailing">How do I enable thumbnailing?<a class="section-link" href="#thumbnailing" aria-label="Copy link to How do I enable thumbnailing?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<div class="alert caution">
+    <p>
+        <em>
+            <svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true" class="caution">
+
+                    <path d="M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>
+
+            </svg>
+            Caution
+        </em>
+    </p>
+
+            <p>
+                Enabling thumbnailing is a <a href="https://scarybeastsecurity.blogspot.com/2016/11/0day-exploit-compromising-linux-desktop.html">security degradation</a>. The sandboxing provided for thumbnailing by desktop environments is <a href="https://secureblue.dev/images#security-recommendation">weak or absent</a>.
+            </p>
+
+</div>
+
+<p>Disabling thumbnailing is currently not supported by COSMIC Files but it has been <a href="https://github.com/pop-os/cosmic-files/issues/1216">proposed</a>. To enable thumbnailing on other systems, follow the instructions below.</p>
+<h4 id="gnome">GNOME</h4>
+<p>Within GNOME Files preferences, set "Show Thumbnails" to "On This Device Only" or "All Folders":</p>
+<p><img loading="lazy" alt="GNOME thumbnailing configuration" src="../assets/gnome_thumbnail.png" /></p>
+<p>Then, run the following command:</p>
+<pre><code>gsettings set org.gnome.desktop.thumbnailers disable-all false
+</code></pre>
+<h4 id="kde">KDE</h4>
+<p>Within Dolphin settings, check items under the Previews tab in the Interface section according to your preferences:</p>
+<p><img loading="lazy" alt="KDE thumbnailing configuration" src="../assets/kde_thumbnail.png" /></p>
+<h4 id="sway">Sway</h4>
+<p>Enable tumblerd using the following command:</p>
+<pre><code>mkdir -p ~/.config/systemd/user
+cp /usr/lib/systemd/user/tumblerd.service ~/.config/systemd/user
+</code></pre>
+</div><div class="answer"><h3 id="system-flatpaks">Why are user flatpaks recommended?<a class="section-link" href="#system-flatpaks" aria-label="Copy link to Why are user flatpaks recommended?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>System flatpaks have a dependency on <code>flatpak-system-helper</code>, a rootful daemon that runs arbitrary package maintainer content as root. This is a substantial source of attack surface. If you are already using system flatpaks, you can run <code>run0 -i flatpak remote-delete --system flathub</code> (replace <code>flathub</code> with the remote name, if different) and then reinstall your applications from a user remote. If you want to continue using system flatpaks, you can run <code>systemctl unmask flatpak-system-helper.service</code>. However, this is not recommended as it's a security degradation.</p>
+<hr>
+
+</div></div><div class="faq-group"><h2 id="troubleshooting">Troubleshooting<a class="section-link" href="#troubleshooting" aria-label="Copy link to Troubleshooting" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h2>
+<div class="answer"><h3 id="rollback">Something broke! How do I rollback?<a class="section-link" href="#rollback" aria-label="Copy link to Something broke! How do I rollback?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>Each <code>rpm-ostree</code> operation generates and stages a new deployment, which includes the creation of a new GRUB entry at position 0. To boot into the previous deployment, simply select the GRUB entry at position 1. As a preventative measure, you can ensure you always have a known-good deployment available by <a href="https://docs.fedoraproject.org/en-US/fedora-silverblue/faq/#_how_can_i_upgrade_my_system_to_the_next_major_version_for_instance_rawhide_or_an_upcoming_fedora_release_branch_while_keeping_my_current_deployment">pinning</a> an existing deployment.</p>
+</div><div class="answer"><h3 id="failed-update">Why did a system update fail?<a class="section-link" href="#failed-update" aria-label="Copy link to Why did a system update fail?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>System updates can fail for several reasons:</p>
+<ul>
+<li>Network issues: If you get an error message that mentions a "temporary failure
+  in name resolution" or other network issues, check your network connection and
+  try again.</li>
+<li>Package conflicts: If you've used <code>rpm-ostree</code> to install layered packages,
+  under some circumstances, you might encounter a conflict in package
+  dependencies that prevents an update from completing. If that happens, this
+  sometimes resolves the issue:<ol>
+<li>Run <code>rpm-ostree status</code> to get a list of currently layered packages, and
+ copy down that list.</li>
+<li>Run <code>rpm-ostree reset</code> to remove all layered packages.</li>
+<li>Run <code>ujust update-system</code> to run a system update, and then reboot.</li>
+<li>Use <code>rpm-ostree install</code> to reinstall any layered packages you still want
+ to have installed.</li>
+</ol>
+</li>
+<li>Missing build provenance: As part of secureblue's <a href="../articles/build-architecture.html">supply-chain security
+  measures</a>, SLSA build provenance is generated
+  for each image and verified before updating. Occasionally, network or server
+  issues during the image build process can result in provenance not being
+  generated. If that happens, you'll get an error mentioning "provenance not
+  found" when attempting to update; there's nothing you can do about this, so
+  just wait for the next update.</li>
+</ul>
+</div><div class="answer"><h3 id="ghns">Why can't I install new KDE themes?<a class="section-link" href="#ghns" aria-label="Copy link to Why can&#x27;t I install new KDE themes?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>The functionality that provides this, called GHNS, is disabled by default due to the risk posed by the installation of potentially damaging or malicious scripts. This has caused <a href="https://blog.davidedmundson.co.uk/blog/kde-store-content/">real damage</a>.</p>
+<p>If you still want to enable this functionality, run:</p>
+<pre><code>ujust toggle-ghns
+</code></pre>
+</div><div class="answer"><h3 id="xwayland">Why doesn't my Xwayland app work?<a class="section-link" href="#xwayland" aria-label="Copy link to Why doesn&#x27;t my Xwayland app work?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p><a href="https://wayland.freedesktop.org/docs/html/ch05.html#sect-X11-Application-Support-architecture">Xwayland</a> is disabled by default on GNOME, KDE Plasma, and Sway. Some apps haven't migrated to <a href="https://en.wikipedia.org/wiki/Wayland_(protocol)">Wayland</a> yet, and will often say so when started from the terminal by complaining about not being able to find <a href="https://en.wikipedia.org/wiki/X.Org_Server">X11</a>. Since enabling Xwayland is a security degradation, you are encouraged to find alternatives for those apps. If you decide you still need Xwayland, run:</p>
+<pre><code>ujust set-xwayland on
+</code></pre>
+</div><div class="answer"><h3 id="run0-failures">Why do some commands fail when run with run0? (Exit code 203)<a class="section-link" href="#run0-failures" aria-label="Copy link to Why do some commands fail when run with run0? (Exit code 203)" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>Fedora's SELinux policy causes <code>run0</code> to silently fail when run alongside some commands (e.g., dnf). There is already an <a href="https://github.com/fedora-selinux/selinux-policy/issues/2500">open issue</a> tracking this, and it is expected to be fixed in the future. In the meantime, you can run <code>run0 -i &lt;your command&gt;</code> or enter a root shell by running <code>run0</code> on its own and run the command from there.</p>
+</div><div class="answer"><h3 id="gnome-extensions">Why I can't install nor use any GNOME user extensions?<a class="section-link" href="#gnome-extensions" aria-label="Copy link to Why I can&#x27;t install nor use any GNOME user extensions?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>This is because support for installing &amp; using them has been intentionally disabled by default in secureblue.
+Only GNOME system extensions are trusted, if they are installed.</p>
+<p>To enable support for installing GNOME user extensions, you can run ujust command:</p>
+<pre><code>ujust toggle-gnome-extensions
+</code></pre>
+</div><div class="answer"><h3 id="standard-malloc">An app I use won't start due to a memory allocator issue. How do I fix it?<a class="section-link" href="#standard-malloc" aria-label="Copy link to An app I use won&#x27;t start due to a memory allocator issue. How do I fix it?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<div class="alert note">
+    <p>
+        <em>
+            <svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true" class="note">
+
+                    <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>
+
+            </svg>
+            Note
+        </em>
+    </p>
+
+            <p>
+                This is a common issue for Electron apps. Program crashes triggered by hardened_malloc typically result in terminal output with the phrase "fatal allocator error".
+            </p>
+
+</div>
+
+<p>To disable hardened_malloc for a Flatpak app, remove the <code>LD_PRELOAD</code> environment variable via Flatseal. This change will persist until you re-enable it by replacing the removed environment variable or running <code>ujust harden-flatpak APP-ID</code> (replacing <code>APP-ID</code> with the ID of the app).</p>
+<p>To run a non-Flatpak program (for example, installed via a layered package or Homebrew) with the standard memory allocator, you can wrap the command in <code>with-standard-malloc</code>. This is not a persistent change; it only affects a single run of the program.</p>
+<p>To make a non-Flatpak application <em>always</em> launch with the standard memory allocator, you can edit its <code>.desktop</code> file:</p>
+<ol>
+<li>Find the application's <code>.desktop</code> file and copy it to <code>~/.local/share/applications</code> in your home directory. (The <code>.desktop</code> files for layered packages are typically found in <code>/usr/share/applications</code>.)</li>
+<li>Edit the <code>Exec=</code> line in your copy of the <code>.desktop</code> file to wrap the command in <code>with-standard-malloc</code>. For example, <code>Exec=foo bar</code> would become <code>Exec=with-standard-malloc foo bar</code>.</li>
+</ol>
+</div><div class="answer"><h3 id="clock">My clock is wrong, and it's not getting automatically set. How do I fix this?<a class="section-link" href="#clock" aria-label="Copy link to My clock is wrong, and it&#x27;s not getting automatically set. How do I fix this?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>If your system time is off by an excessive amount due to rare conditions like a CMOS reset, your network will not connect. A one-time manual reset will fix this. This should never be required except under very rare circumstances.</p>
+<p>For more technical detail, see <a href="https://github.com/secureblue/secureblue/issues/268">issue #268</a></p>
+</div><div class="answer"><h3 id="fans">My fans are really loud, is this normal?<a class="section-link" href="#fans" aria-label="Copy link to My fans are really loud, is this normal?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>During rpm-ostree operations, it's normal. Outside of that, make sure you followed the <a href="../post-install/index.html">post-install instructions</a>.</p>
+</div><div class="answer"><h3 id="smt">On secureblue half of my CPU cores are gone. Why is this?<a class="section-link" href="#smt" aria-label="Copy link to On secureblue half of my CPU cores are gone. Why is this?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>The <a href="../articles/kargs.html">kernel argument</a> <code>mitigations=auto,nosmt</code> is set on secureblue. This means that if your CPU is vulnerable to attacks that utilize <a href="https://en.wikipedia.org/wiki/Simultaneous_multithreading">Simultaneous Multithreading</a>, SMT will be disabled. There are several other kernel arguments secureblue sets that may also trigger this behavior, including <code>nosmt=force</code>, and <code>l1tf=full,force</code>.</p>
+<p>If SMT is disabled, this effectively halves the number of CPU cores; the performance impact of this can be significant (up to around 40%) for highly parallel, CPU-intensive workloads. On the other hand, for many workloads the impact is much smaller, and it can even slightly improve performance of single-threaded workloads.</p>
+</div><div class="answer"><h3 id="appimage">Why don't my AppImages work?<a class="section-link" href="#appimage" aria-label="Copy link to Why don&#x27;t my AppImages work?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>AppImages depend on fuse2, which is unmaintained and depends on a SUID root binary. For this reason, fuse2 support is removed by default. It's strongly recommended that you find alternative mechanisms to install your applications (Flatpak, Distrobox, etc.). If you can't find an alternative and still need fuse2, you can add it back by layering with <code>rpm-ostree install fuse</code> and then rebooting.</p>
+</div><div class="answer"><h3 id="external-drives">Why won't software stored on an external drive start?<a class="section-link" href="#external-drives" aria-label="Copy link to Why won&#x27;t software stored on an external drive start?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>Secureblue's SELinux policies can sometimes prevent programs in unlabeled
+directories from running. This can happen, for example, when trying to launch a
+game from Steam that's stored on an external drive.</p>
+<p>Run the following command to relabel the contents of an external drive so that
+SELinux treats it as an extension of your home directory:</p>
+<pre><code>ujust label-external-drives
+</code></pre>
+</div><div class="answer"><h3 id="anticheat-troubleshoot">Why don't my games/mods/mod managers work?<a class="section-link" href="#anticheat-troubleshoot" aria-label="Copy link to Why don&#x27;t my games/mods/mod managers work?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>Some modding systems and anti-cheat solutions require process tracing to work, which is disabled by default on secureblue. For more information, see: <a href="#anticheat">How do I enable anti-cheat support?</a></p>
+</div><div class="answer"><h3 id="trivalent-bubblejail">Why won't Trivalent start when Bubblejailed?<a class="section-link" href="#trivalent-bubblejail" aria-label="Copy link to Why won&#x27;t Trivalent start when Bubblejailed?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p><code>bubblejail</code> shouldn't be used on Trivalent; there are issues reported with the pairing and removing the <code>bubblejail</code> config after it is applied can be difficult. It should also be noted that applying additional sandboxing may interfere with Chromium's own internal sandbox, so it may end up reducing security.</p>
+</div><div class="answer"><h3 id="trivalent-nvidia">Why won't Trivalent start on Nvidia?<a class="section-link" href="#trivalent-nvidia" aria-label="Copy link to Why won&#x27;t Trivalent start on Nvidia?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>On some Nvidia machines, Trivalent defaults to the X11 backend. Since secureblue disables Xwayland by default, this means that you will need to run <code>ujust set-xwayland on</code> and reboot for Trivalent to work.</p>
+</div><div class="answer"><h3 id="trivalent-faq">Why doesn't/won't/can't Trivalent...?<a class="section-link" href="#trivalent-faq" aria-label="Copy link to Why doesn&#x27;t/won&#x27;t/can&#x27;t Trivalent...?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>For any other issues you experience with Trivalent, visit Trivalent's dedicated FAQ page by opening <code>chrome://trivalent-faq</code> in Trivalent.</p>
+</div><div class="answer"><h3 id="kde-splash-disabled">Why is my splash screen disabled on KDE?<a class="section-link" href="#kde-splash-disabled" aria-label="Copy link to Why is my splash screen disabled on KDE?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>The KDE splash screen is currently <a href="https://github.com/secureblue/secureblue/issues/926">broken</a> if Xwayland is disabled (which is the default on secureblue), due to an <a href="https://discuss.kde.org/t/how-to-disable-xwayland-for-the-plasma-wayland-session/19325/6">upstream bug</a>. secureblue automatically disables it for every user to work around this. If you don't want the splash screen to be automatically disabled, run the following command:</p>
+<pre><code>run0 rm /etc/xdg/ksplashrc
+</code></pre>
+</div><div class="answer"><h3 id="vm-integration">Why is my virtual machine integration broken?<a class="section-link" href="#vm-integration" aria-label="Copy link to Why is my virtual machine integration broken?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>In order to use SPICE integration with a secureblue guest, such as the shared clipboard and automatic display resolution setting, you must enable Xwayland:</p>
+<pre><code>ujust set-xwayland on
+</code></pre>
+</div><div class="answer"><h3 id="mdns-resolution">Why can't I see any network services? (e.g. printers, Google Cast, file servers, IoT)<a class="section-link" href="#mdns-resolution" aria-label="Copy link to Why can&#x27;t I see any network services? (e.g. printers, Google Cast, file servers, IoT)" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>For applications to automatically discover other devices on your network such as <code>fritz.box</code>, <code>sonos.local</code>, <code>fuchsia.local</code> or <code>epson.local</code>, you need to enable the Avahi mDNS stack and allow it through your firewall.</p>
+<div class="alert caution">
+    <p>
+        <em>
+            <svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true" class="caution">
+
+                    <path d="M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>
+
+            </svg>
+            Caution
+        </em>
+    </p>
+
+            <p>
+                mDNS is insecure by design and allows any device on your local network to announce any name or service. Its implementations also have a history of security vulnerabilities. Avoid it where possible, such as by assigning static IPs to local devices, and only expose the mDNS port on trusted networks.
+            </p>
+
+</div>
+
+<h4 id="enabling-avahi">Enabling Avahi</h4>
+<p><code>avahi-daemon.service</code> and <code>avahi-daemon.socket</code> are masked and disabled by default. To undo this, run these commands in a root terminal, which you can access by running <code>run0</code>:</p>
+<pre><code># systemctl unmask avahi-daemon.socket
+# systemctl unmask avahi-daemon.service
+# systemctl enable --now avahi-daemon.socket
+# systemctl enable --now avahi-daemon.service
+</code></pre>
+<h4 id="allowing-mdns-through-your-firewall">Allowing mDNS through your firewall</h4>
+<p>For Avahi to work, you must modify your firewall zone to allow mDNS traffic. But, if you modify the default zone (typically FedoraWorkstation), then mDNS will be open for all current and future connections unless specified. Instead, create a custom zone:</p>
+<pre><code># firewall-cmd --new-zone=allow-mdns --permanent
+# firewall-cmd --zone=allow-mdns --add-service=mdns --permanent
+# firewall-cmd --reload
+</code></pre>
+<p>Then, modify only your current connection to use the new zone. Find your current connection:</p>
+<pre><code># nmcli connection show
+</code></pre>
+<p>Then, change the zone for the connection (using the UUID from above) to <code>allow-mdns</code>.</p>
+<pre><code># nmcli connection modify uuid ${UUID} connection.zone allow-mdns
+</code></pre>
+<p>Then apply your connection changes to the active device as shown by <code>nmcli</code>, such as <code>wlp1s0</code>:</p>
+<pre><code># nmcli device reapply ${DEVICE}
+</code></pre>
+</div><div class="answer"><h3 id="dns-vpn">Why is my DNS broken when using a VPN?<a class="section-link" href="#dns-vpn" aria-label="Copy link to Why is my DNS broken when using a VPN?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>Some third-party VPN clients depend on systemd&#8209;resolved directly, rather than sending their connection information to NetworkManager. If your VPN is broken, consider importing the configuration, instead of using the Mullvad GUI or <code>wg-quick</code>. Several desktops, including GNOME, let you do this in Network Settings. Or, you can use the command line:</p>
+<pre><code>run0 nmcli connection import type wireguard file /path/to/vpn.conf
+</code></pre>
+<p>Optionally, you can then find the connection's name and set it to autoconnect:</p>
+<pre><code>nmcli connection show
+run0 nmcli connection modify &quot;Proton US123&quot; connection.autoconnect yes
+</code></pre>
+<p>If this is not an option, such as for Tailscale (which directly conflicts with secureblue's default DNS), you can <strong>switch back to systemd&#8209;resolved</strong> which is the default in Fedora.</p>
+<pre><code>ujust dns-selector resolver resolved
+</code></pre>
+</div><div class="answer"><h3 id="network-mac">Why isn't my network adapter working?<a class="section-link" href="#network-mac" aria-label="Copy link to Why isn&#x27;t my network adapter working?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>Some network adapters, especially USB ethernet adapters, can appear stuck in a "connecting" state or not function at all. The solution may be to disable MAC randomization:</p>
+<pre><code>ujust toggle-mac-randomization
+</code></pre>
+</div><div class="answer"><h3 id="crypto-api">Why doesn't VeraCrypt/iwd work?<a class="section-link" href="#crypto-api" aria-label="Copy link to Why doesn&#x27;t VeraCrypt/iwd work?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h3>
+<p>The <a href="https://www.kernel.org/doc/html/latest/crypto/userspace-if.html">userspace interface to the kernel crypto API</a> provides substantial attack surface and has been involved in various exploits, including <a href="https://access.redhat.com/security/cve/cve-2026-31431">CVE-2026-31431 ("Copy Fail")</a>. As a proactive security measure, secureblue uses SELinux policy to block most userspace processes from using this API by denying access to <code>AF_ALG</code> sockets.</p>
+<p>However, some software does need access to this API. BlueZ (the Linux kernel's Bluetooth stack) is one notable example, and secureblue's SELinux policy grants the Bluetooth daemon access by default. (Note that, independently of this, <a href="#bluetooth">Bluetooth kernel modules are disabled by default</a>.)</p>
+<p>VeraCrypt and iwd also rely on the kernel crypto API and are not usable without it. (This is not an issue for most users: wpa_supplicant, not iwd, is the default wireless daemon on secureblue.) If you want to use these anyway, you can disable this custom SELinux policy with the following command:</p>
+<pre><code>run0 -i semodule -v -d secureblue_deny_alg_sockets
+</code></pre>
+<div class="alert caution">
+    <p>
+        <em>
+            <svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true" class="caution">
+
+                    <path d="M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>
+
+            </svg>
+            Caution
+        </em>
+    </p>
+
+            <p>
+                Disabling this SELinux policy is a security degradation.
+            </p>
+
+</div></div></div><hr><p>LANBlue adapted this page from <a href="https://secureblue.dev/faq">the original</a> by
+The Secureblue Authors under <a href="../LICENSE.txt">Apache 2.0</a>.</p></article>
+<div class="reader-bar bottom"><a class="back" href="../index.html">← Back to Home</a><a href="#top">Back to top ↑</a></div><script src="../search.js"></script><svg width="0" height="0" aria-hidden="true" class="icon-defs">
+<symbol id="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+<path d="M10 6.5 13.5 3A5.3 5.3 0 0 1 21 10.5L17.5 14M6.5 10 3 13.5A5.3 5.3 0 0 0 10.5 21l3.5-3.5M8 16l8-8"/>
+</symbol></svg>
+<script src="../section-links.js"></script>
+        </main>
+
+        
+<footer>
+    <a href="../index.html"><img src="../assets/icons/favicon.svg" width="108" height="108" alt=""/>LANBlue</a>
+    <p>Independent community guide. Unaffiliated with the <a href="https://secureblue.dev/">secureblue project</a>.</p>
+    <p class="provenance"><span>Based on <a href="https://github.com/secureblue/secureblue.dev/tree/f2a7d6a287f3e02f8854bf0f0487110c33b7f7b3">docs from 8 Dec 2026</a></span> <span><a href="https://github.com/secureblue/secureblue/tree/7aeea6d15953680cae7a0146eed3df8a2bbb8867">OS sources</a> checked 18 Dec 2026</span> <span>Local system secureblue Silverblue 45.20261217.0</span></p>
+    <ul id="social">
+        <li><a href="../NOTICE.txt">Credits</a></li>
+        <li><a href="../LICENSE.txt">Apache 2.0</a></li>
+        <li><a href="../LICENSE.GrapheneOS.txt">GrapheneOS notice</a></li>
+    </ul>
+</footer>
+
+    </body>
+</html>

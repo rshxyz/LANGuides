@@ -1,0 +1,13 @@
+{
+  "name": "LANBlue",
+  "short_name": "LANBlue",
+  "description": "Independent desktop guides for secureblue",
+  "start_url": "../index.html",
+  "scope": "../",
+  "icons": [
+    { "src": "icons/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "theme_color": "#241f31",
+  "background_color": "#f6fafe",
+  "display": "standalone"
+}

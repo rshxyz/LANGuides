@@ -1,0 +1,127 @@
+/* LANBlue additions. The shared layout and colors come from assets/main.css. */
+:root {
+  color-scheme: light dark;
+  --muted: light-dark(#515569, #bdc3cc);
+  --line: light-dark(#bdc4ce, #545860);
+  --link: light-dark(#1a5fb4, #90caf9);
+}
+:root[data-theme="light"] { color-scheme: light }
+:root[data-theme="dark"] { color-scheme: dark }
+[hidden] { display: none !important }
+:focus-visible, :is(.theme,.versions) label:has(:focus-visible) { outline: 3px solid var(--link); outline-offset: 3px }
+#site-menu { display: flex; align-items: center; justify-content: space-between }
+#site-menu a:focus-visible { outline-color: #76c9f6; outline-offset: -4px }
+#site-menu ul li .brand img { filter: none }
+#site-menu .brand { font-weight: bold }
+.theme { display: flex; margin-inline: 12px; gap: 2px; color: #d9d7e2 }
+.theme label { position: relative; display: grid; place-items: center; border-radius: 50%; width: 36px; height: 36px }
+.theme input, .versions input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer }
+.theme svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round }
+.theme label:hover { background: #343147 }
+.theme label:has(:checked) { background: #464058; color: #97daff }
+.hero { width: 100%; box-sizing: border-box; padding-block: 2rem 1rem }
+#lanblue a { text-decoration: none }
+#search { display: block }
+input[type="search"]::placeholder { color: var(--muted); opacity: 1 }
+input[type="search"] {
+  width: 100%; padding: .7rem .9rem; border-radius: .6rem; font: inherit;
+  border: 1px solid var(--line); background: light-dark(white, #202024); color: inherit;
+}
+.edition {
+  display: inline-block; vertical-align: .08em; color: light-dark(#145197, #addaff);
+  background: light-dark(#dbeafa, #203650); font-size: .8rem; font-weight: 650;
+  padding: .04rem .4rem; border-radius: .3rem; line-height: 1.45; letter-spacing: normal;
+}
+h1 .edition, h2 .edition, h3 .edition { vertical-align: middle }
+/* The switch labels the current version in place of the static badge. */
+:is(h1,h2,h3,h4):has(+ .versions) { margin-bottom: .55rem }
+:is(h1,h2,h3,h4):has(+ .versions) .edition { display: none }
+h1:has(+ .versions #recommended) .edition { display: inline-block }
+.versions input:is(#current,#recommended) { scroll-margin-top: 18rem }
+.versions {
+  display: flex; width: fit-content; max-width: 100%; padding: 3px; box-sizing: border-box;
+  border-radius: .6rem; background: light-dark(#e3eaf2, #27282e); font-size: .875rem;
+}
+.versions label {
+  position: relative; display: grid; place-items: center; text-align: center;
+  border-radius: .42rem; padding: .42rem .8rem; color: var(--muted); font-weight: 600;
+}
+.versions label:hover { color: var(--link) }
+.versions label:has(:checked) {
+  color: light-dark(#164f8c, #badeff); background: light-dark(white, #274464);
+  box-shadow: 0 1px 3px rgb(0 0 0 / .15);
+}
+.versions:not(:has([value="lanblue"]:checked)) + .lanblue-copy,
+.versions:not(:has([value="original"]:checked)) + .lanblue-copy + .original-copy { display: none }
+article > .lanblue-copy :is(h2,h3) { text-wrap: balance }
+article > .lanblue-copy h2 { margin: 1.5rem 0 .65rem }
+article > .lanblue-copy h3 { font-size: 1.1rem; line-height: 1.35; margin: 1.1rem 0 .35rem }
+article > .lanblue-copy :is(p,pre,ol,.table-container) { margin-block: .65rem }
+article > .lanblue-copy :is(h2,h3) + :is(p,pre,ol) { margin-top: 0 }
+article > .lanblue-copy ol { padding-inline-start: 1.45rem }
+article > .lanblue-copy li + li { margin-top: .3rem }
+article > .lanblue-copy .table-container th, article > .lanblue-copy .table-container td { padding: .55rem .8rem }
+article > .lanblue-copy .table-container td:first-child { font-weight: 600; overflow-wrap: normal }
+.key, .priority, footer, :is(article,.original-copy,.lanblue-copy) > hr + p:is(:last-child,:has(+ .llm-instructions)) { font-size: .875rem; color: var(--muted) }
+.llm-instructions { margin-top: 1.25rem; border-color: var(--line) }
+.llm-instructions summary { padding: .7rem .9rem; scroll-margin-top: 1rem }
+.llm-instructions summary::marker { color: var(--link) }
+.llm-instructions pre { white-space: pre-wrap; overflow-wrap: anywhere }
+.llm-instructions button { margin: .25rem .4rem; padding: .6rem .85rem; border-radius: .5rem; font-size: .9rem }
+.llm-instructions textarea { display: block; box-sizing: border-box; width: 100%; margin-top: .6rem }
+.priority { font-weight: bold; text-transform: uppercase; letter-spacing: .08em; margin: 1.3rem 0 .25rem }
+.priority + h2 { margin-top: .3rem }
+.sections h2 { margin-bottom: .4rem }
+.sections ul { margin-block: 0; padding-inline-start: 1.4em }
+.sections li, .catalog li { margin-block: .4em }
+.reader-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; font-size: .93rem }
+.reader-bar .back { font-weight: 600 }
+.reader-bar.bottom { margin-top: 1.5rem }
+main :is(h2,h3,h4,h5,h6,section)[id] { scroll-margin-top: 1rem }
+.icon-defs { position: absolute }
+/* Reserve the icon's width on each line so it stays with the last word. */
+main :is(h2,h3,h4,h5,h6):has(> .section-link) { padding-inline-end: 2.1rem }
+main .section-link, main .section-link:visited {
+  display: inline-grid; place-items: center; vertical-align: middle; margin-inline: .3rem -2.1rem;
+  width: 1.8rem; height: 1.8rem; border-radius: .35rem; color: var(--muted);
+}
+main .section-link svg { width: 1.05rem; height: 1.05rem }
+main .section-link:is(:hover,:focus-visible) { color: var(--link); background: light-dark(#dbeafa, #203650) }
+.copy-status:not(:empty) {
+  position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%); z-index: 5;
+  border-radius: .5rem; padding: .55rem 1rem; font-weight: 600; font-size: .9rem;
+  color: light-dark(white, #17212c); background: light-dark(#24394f, #c6e4ff);
+  box-shadow: 0 2px 8px #0003; pointer-events: none;
+}
+article :target { color: var(--link) }
+article blockquote { margin-inline: 0; padding: .6em 1em; border-left: 4px solid var(--link); background: rgba(68,147,248,.08) }
+article blockquote p { margin: 0 }
+article img { height: auto }
+.table-container td { font-weight: 400 }
+main { overflow-wrap: anywhere }
+footer img { width: 42px }
+footer p { margin-block: .5rem }
+footer #social { margin: .6rem auto 0; max-inline-size: none }
+.provenance { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem 1rem }
+@media (max-width:735px) {
+  #site-menu { position: relative; display: block }
+  #site-menu ul { display: flex; flex-wrap: wrap; justify-content: space-between; padding-inline: .4rem }
+  #site-menu ul li:first-child { flex: 1 0 100% }
+  #site-menu ul li a { padding: .68rem .55rem; font-size: .92rem }
+  #site-menu .theme { position: absolute; top: .45rem; right: 0 }
+  .hero { padding: 1.55rem 1rem .25rem }
+  .device-img { margin: 1rem 0 0 }
+  .device-img .laptop-img { width: 180px; height: auto }
+  .device-img .laptop-logo-img { width: 70px; height: auto }
+  h1 { font-size: 2rem; line-height: 1.18 }
+  main ul, main ol { padding-inline-start: 1.35rem }
+  .table-container table { min-width: 34rem }
+  article > .lanblue-copy .table-container table { min-width: 0 }
+  pre { white-space: pre-wrap }
+}
+@media (max-width:500px) {
+  article > .lanblue-copy .table-container :is(th,td) { padding: .5rem .6rem }
+}
+@media (max-width:360px) {
+  #site-menu ul li a { padding-inline: .34rem; font-size: .85rem }
+}

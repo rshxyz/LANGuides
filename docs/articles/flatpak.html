@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+    <head>
+        
+<meta charset="utf-8"/>
+<title>Flatpak LANBlue</title>
+<meta name="description" content="Flatpak. Independent desktop documentation for secureblue.">
+<meta name="theme-color" content="#241f31">
+<meta name="color-scheme" content="dark light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Flatpak LANBlue">
+<meta property="og:description" content="Flatpak. Independent desktop documentation for secureblue.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LANBlue">
+<meta name="apple-mobile-web-app-title" content="LANBlue">
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+<link rel="manifest" href="../assets/manifest.webmanifest">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../assets/main.css">
+<link rel="stylesheet" href="../style.css">
+
+    </head>
+    <body id="top">
+        
+<header>
+    <nav id="site-menu" aria-label="Sections">
+        <ul>
+            <li ><a class="brand" href="../index.html"><img src="../assets/icons/favicon.svg" alt=""/>LANBlue</a></li>
+            
+            <li ><a href="../post-install/index.html">Post-install</a></li>
+            
+            <li ><a href="../faq/index.html">FAQ</a></li>
+            
+            <li aria-current="page"><a href="../articles/index.html">Articles</a></li>
+            
+            <li ><a href="../qol/index.html">QoL</a></li>
+            
+        </ul>
+        <span class="theme" role="radiogroup" aria-label="Color theme" hidden><label title="Use system theme"><input type="radio" name="theme" value="system" aria-label="Use system theme"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></svg></label><label title="Light mode"><input type="radio" name="theme" value="light" aria-label="Light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></label><label title="Dark mode"><input type="radio" name="theme" value="dark" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.4A9.2 9.2 0 0 1 9.6 3.2a9.2 9.2 0 1 0 11.2 11.2Z"/></svg></label></span>
+    </nav>
+</header>
+
+
+        
+
+        <main>
+            <div class="reader-bar"><a class="back" href="../articles/index.html">← Back to Articles</a></div>
+<article><h1 id="flatpak">Flatpak <small class="edition">LANBlue</small></h1><div class="versions" role="radiogroup" aria-labelledby="flatpak">
+<label><input type="radio" name="version-flatpak" value="lanblue" autocomplete="off" checked>LANBlue</label>
+<label><input type="radio" name="version-flatpak" value="original" autocomplete="off">secureblue original</label>
+</div>
+<div class="lanblue-copy">
+<h2 id="what-does-secureblue-enable-by-default">What does secureblue enable by default?<a class="section-link" href="#what-does-secureblue-enable-by-default" aria-label="Copy link to What does secureblue enable by default?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h2>
+<div class="table-container"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>On a fresh install</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>App installation</td>
+<td><a href="../faq/index.html#system-flatpaks">Your account only</a>. System-wide installs are disabled.</td>
+</tr>
+<tr>
+<td>Flathub catalog</td>
+<td>Verified apps only</td>
+</tr>
+<tr>
+<td>Bazaar search</td>
+<td><strong>Verified Results Only</strong> is on</td>
+</tr>
+<tr>
+<td>Memory hardening</td>
+<td>On for Flatpak apps</td>
+</tr>
+<tr>
+<td>Permission lockdown</td>
+<td>Off. Permissions vary by app.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="how-do-i-install-apps-from-flathub">How do I install apps from Flathub?<a class="section-link" href="#how-do-i-install-apps-from-flathub" aria-label="Copy link to How do I install apps from Flathub?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h2>
+<p>On a fresh secureblue installation, you can install verified apps such as <a href="https://flathub.org/apps/org.gimp.GIMP">GIMP</a> right away. The <a href="https://docs.flathub.org/docs/for-users/verification">verified badge</a> means the developer confirmed ownership of the app ID.</p>
+<p>Choose one method below. Review the requested permissions before you confirm.</p>
+<h3 id="install-from-the-terminal">Install from the terminal</h3>
+<p>The <code>--user</code> option installs GIMP for your account.</p>
+<pre><code>flatpak install --user flathub org.gimp.GIMP
+</code></pre>
+<p>For another app, replace <code>org.gimp.GIMP</code> with the ID on its <a href="https://flathub.org/">Flathub</a> page. To install several apps, separate the IDs with spaces. For example, use <code>org.gimp.GIMP com.vscodium.codium</code> for GIMP and VSCodium.</p>
+<h3 id="install-with-bazaar">Install with Bazaar</h3>
+<p>In <strong>Bazaar</strong>, search for <strong>GIMP</strong>. Open its listing and choose <strong>Install</strong>.</p>
+<h3 id="check-installed-apps">Check installed apps</h3>
+<p>After either method, open GIMP from the app menu. To check who can use it, run this command.</p>
+<pre><code>flatpak list --app --columns=application,installation
+</code></pre>
+<p>Look for <code>org.gimp.GIMP</code> in the first column and <code>user</code> in the second. Apps marked <code>system</code> are available to everyone on the computer.</p>
+<h2 id="how-do-i-enable-the-full-flathub-catalog">How do I enable the full Flathub catalog?<a class="section-link" href="#how-do-i-enable-the-full-flathub-catalog" aria-label="Copy link to How do I enable the full Flathub catalog?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h2>
+<p>Your Flathub catalog controls which apps you can install. Bazaar filters which of those apps you see in search. Changing the search filter alone won’t give you the full catalog.</p>
+<h3 id="allow-unverified-apps">Allow unverified apps</h3>
+<p>This enables unverified apps <strong>for your entire account</strong>. A third party may have packaged the app without the developer’s approval. Check who maintains it and what access it requests.</p>
+<pre><code>ujust set-flathub-unfiltered on
+</code></pre>
+<p>You can now <a href="#install-from-the-terminal">install the app from the terminal</a> using its Flathub ID.</p>
+<h3 id="show-unverified-apps-in-bazaar">Show unverified apps in Bazaar</h3>
+<p>Once the full catalog is enabled, refresh Bazaar so it picks up the change.</p>
+<ol>
+<li>In <strong>Bazaar</strong>, open <strong>Main Menu → Preferences → Content Filters</strong>.</li>
+<li>Make sure <strong>Verified Results Only</strong> is off. Close Preferences.</li>
+<li>Press <code>Ctrl+R</code> (<strong>Main Menu → Refresh</strong>) and wait for the refresh to finish.</li>
+<li>Search for the app and choose <strong>Install</strong>.</li>
+</ol>
+<p>secureblue <a href="https://github.com/secureblue/secureblue/blob/live/files/system/desktop/etc/bazaar/blocklist.yaml">hides some browsers in Bazaar</a>, including Firefox, even with the full catalog.</p>
+<h3 id="switch-back-to-verified-apps-only">Switch back to verified apps only</h3>
+<p><strong>This can uninstall apps.</strong> Review the list of unverified apps before confirming removal. If you decline, the full catalog stays enabled.</p>
+<pre><code>ujust set-flathub-unfiltered off
+</code></pre>
+<p>To hide unverified results in Bazaar while keeping the full catalog and installed apps, turn <strong>Verified Results Only</strong> back on in Bazaar instead.</p>
+<h2 id="how-do-i-limit-one-apps-permissions">How do I limit one app’s permissions?<a class="section-link" href="#how-do-i-limit-one-apps-permissions" aria-label="Copy link to How do I limit one app’s permissions?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h2>
+<h3 id="from-the-terminal">From the terminal</h3>
+<p>Check the app’s current permissions. Replace <code>APP_ID</code> with its Flathub ID.</p>
+<pre><code>flatpak info --show-permissions APP_ID
+</code></pre>
+<p>For example, to block network access for a media player you use only for local files, run this command and restart the app. Streaming will stop.</p>
+<pre><code>flatpak override --user --unshare=network APP_ID
+</code></pre>
+<p>To give that app network access again, run this command and restart it.</p>
+<pre><code>flatpak override --user --share=network APP_ID
+</code></pre>
+<h3 id="in-flatseal">In Flatseal</h3>
+<p>Open <strong>Flatseal</strong>, select the app and turn off <strong>Network</strong> under <strong>Share</strong>. Restart the app to apply the change. Turn the switch back on to allow streaming again.</p>
+<h2 id="what-if-an-app-reports-a-fatal-allocator-error">What if an app reports a fatal allocator error?<a class="section-link" href="#what-if-an-app-reports-a-fatal-allocator-error" aria-label="Copy link to What if an app reports a fatal allocator error?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h2>
+<p>secureblue uses <code>hardened_malloc</code> to make some memory errors harder to exploit. <strong>Turning it off reduces protection for that app.</strong> Only try this with an app you trust. Quit the app first and replace <code>APP_ID</code> with its Flathub ID.</p>
+<h3 id="test-one-launch-from-the-terminal">Test one launch from the terminal</h3>
+<pre><code>flatpak run --unset-env=LD_PRELOAD APP_ID
+</code></pre>
+<p>The next normal launch uses your saved settings. If the app still fails, leave hardening enabled.</p>
+<h3 id="make-the-change-permanent-for-one-app">Make the change permanent for one app</h3>
+<p>If the test worked, quit the app and run this once. Keep the <code>=</code> after <code>LD_PRELOAD</code> empty. The change applies every time you open this app, including from the app menu.</p>
+<pre><code>flatpak override --user --env=LD_PRELOAD= APP_ID
+</code></pre>
+<h3 id="make-the-same-change-in-flatseal">Make the same change in Flatseal</h3>
+<ol>
+<li>Open <strong>Flatseal</strong> and select the affected app. Leave <strong>All Applications</strong> alone.</li>
+<li>Under <strong>Environment → Variables</strong>, remove the entry that starts with <code>LD_PRELOAD=</code>.</li>
+<li>Reopen the app from the app menu.</li>
+</ol>
+<h3 id="restore-memory-hardening">Restore memory hardening</h3>
+<p>To <a href="../faq/index.html#standard-malloc">restore hardening for that app</a> after either permanent change, run this command and restart the app.</p>
+<pre><code>ujust harden-flatpak APP_ID
+</code></pre>
+<h2 id="should-i-turn-on-permission-lockdown">Should I turn on permission lockdown?<a class="section-link" href="#should-i-turn-on-permission-lockdown" aria-label="Copy link to Should I turn on permission lockdown?" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h2>
+<p>Use <strong>Flatseal</strong> for individual apps. Choose lockdown to restrict all Flatpak apps in your account and grant access back as needed.</p>
+<h3 id="enable-lockdown">Enable lockdown</h3>
+<p><strong>Some apps will stop working.</strong> Lockdown blocks network access, audio, broad home folder access and <a href="https://docs.flatpak.org/en/latest/sandbox-permissions.html#device-access">KVM</a> by default. Per-app exceptions still apply, so Bazaar keeps its network access.</p>
+<pre><code>ujust flatpak-permissions-lockdown
+</code></pre>
+<p>Use Flatseal to restore the permissions each app needs.</p>
+<h3 id="undo-lockdown-and-restore-memory-hardening">Undo lockdown and restore memory hardening</h3>
+<p><strong>Resetting clears all global Flatpak overrides for your account</strong>, including custom settings and memory hardening. Per-app settings and your Flathub catalog stay intact.</p>
+<p>The reset saves your current overrides to <code>~/.local/share/flatpak/overrides/global.save</code>. <strong>It overwrites any previous backup there.</strong> Copy that file elsewhere first if you need it.</p>
+<pre><code>ujust flatpak-reset-global-overrides
+</code></pre>
+<p>Restore memory hardening, then reapply any other global settings you need.</p>
+<pre><code>ujust harden-flatpak
+</code></pre>
+<hr />
+<p>LANBlue adapted the <a href="https://secureblue.dev/articles/flatpak">Flatpak article</a> and <a href="https://secureblue.dev/faq#software">software FAQ</a> by The Secureblue Authors under <a href="../LICENSE.txt">Apache 2.0</a> for secureblue Silverblue 45.</p></div>
+<div class="original-copy">
+<p>Flatpak is an application packaging and distribution system for desktop Linux. It uses Bubblewrap under the hood to sandbox those applications and provide desktop Linux with a de facto standard sandboxing and permissions system. However, it has flaws and its sandboxing strength can vary significantly depending on how it is configured. secureblue addresses these flaws in a couple different ways.</p>
+<p>As with any application sandboxing system, Flatpaks should be scoped down by default to as few permissions as they need to function. Even better, permissions should be granted directly by the user at app runtime, like in Android. Sadly, neither of these are the case today. Flatpak manifest maintainers define the set of permissions they believe to be necessary and sufficient for the operation of their applications. When a Flatpak is installed by a user, the Flatpak's permissions default to those defined by the manifest.</p>
+<p>This is of course not ideal, but it's also <a href="https://en.wikipedia.org/wiki/Perfect_is_the_enemy_of_good">not a reason to abandon Flatpak entirely</a>. There are many ways this issue can be mitigated, with different degrees of difficulty:</p>
+<ul>
+<li>Users can configure permissions to their liking.</li>
+<li>Users can submit issues and/or PRs to make changes to the default permissions for specific Flatpaks.</li>
+<li>Developers can, over the long term, improve Flatpak and xdg portals to introduce a more robust permissions model.</li>
+</ul>
+<p>What secureblue does is provide a mitigation along the lines of the first option. We provide a <code>ujust</code> command to strip Flatpaks of permissions by default, such that the user will need to specifically and deliberately grant permissions required by each application:</p>
+<pre><code>ujust flatpak-permissions-lockdown
+</code></pre>
+<p>This is not enabled out of the box on secureblue because it has a somewhat significant usability impact (many Flatpaks will break due to missing permissions). Until the Flatpak and xdg portal permissions model is improved, this is the most secure option we can offer. That said, users are still encouraged to report unnecessary permissions to upstream projects when found, while incremental development progresses on Flatpak and portals.</p>
+<p>You can revert this change by running:</p>
+<pre><code>ujust flatpak-reset-global-overrides
+</code></pre>
+<p>Note that this will not only undo the <code>ujust flatpak-permissions-lockdown</code> command but also any other global overrides (individual app overrides will not be affected). This also affects Flatpak's hardened_malloc integration (which is set by default), so you should run this afterwards:</p>
+<pre><code>ujust harden-flatpak
+</code></pre><hr><p><a href="https://secureblue.dev/articles/flatpak">Original article</a> by The Secureblue Authors under <a href="../LICENSE.txt">Apache 2.0</a>.</p></div></article>
+<div class="reader-bar bottom"><a class="back" href="../articles/index.html">← Back to Articles</a><a href="#top">Back to top ↑</a></div><svg width="0" height="0" aria-hidden="true" class="icon-defs">
+<symbol id="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+<path d="M10 6.5 13.5 3A5.3 5.3 0 0 1 21 10.5L17.5 14M6.5 10 3 13.5A5.3 5.3 0 0 0 10.5 21l3.5-3.5M8 16l8-8"/>
+</symbol></svg>
+<script src="../section-links.js"></script>
+        </main>
+
+        
+<footer>
+    <a href="../index.html"><img src="../assets/icons/favicon.svg" width="108" height="108" alt=""/>LANBlue</a>
+    <p>Independent community guide. Unaffiliated with the <a href="https://secureblue.dev/">secureblue project</a>.</p>
+    <p class="provenance"><span>Based on <a href="https://github.com/secureblue/secureblue.dev/tree/f2a7d6a287f3e02f8854bf0f0487110c33b7f7b3">docs from 8 Dec 2026</a></span> <span><a href="https://github.com/secureblue/secureblue/tree/7aeea6d15953680cae7a0146eed3df8a2bbb8867">OS sources</a> checked 18 Dec 2026</span> <span>Local system secureblue Silverblue 45.20261217.0</span></p>
+    <ul id="social">
+        <li><a href="../NOTICE.txt">Credits</a></li>
+        <li><a href="../LICENSE.txt">Apache 2.0</a></li>
+        <li><a href="../LICENSE.GrapheneOS.txt">GrapheneOS notice</a></li>
+    </ul>
+</footer>
+
+    </body>
+</html>

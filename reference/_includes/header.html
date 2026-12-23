@@ -1,0 +1,12 @@
+{% comment %}LANBlue replaced the secureblue site links, branding and appearance controls.{% endcomment %}
+<header>
+    <nav id="site-menu" aria-label="Sections">
+        <ul>
+            <li {% if current_page == "" %}aria-current="page"{% endif %}><a class="brand" href="{{ root }}index.html"><img src="{{ root }}assets/icons/favicon.svg" alt=""/>LANBlue</a></li>
+            {% for item in sections %}
+            <li {% if item.key == current_page %}aria-current="page"{% endif %}><a href="{{ root }}{{ item.path }}">{{ item.label }}</a></li>
+            {% endfor %}
+        </ul>
+        {{ picker }}
+    </nav>
+</header>

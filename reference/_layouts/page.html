@@ -1,0 +1,22 @@
+{% comment %}LANBlue adapted secureblue’s page layout for local Liquid rendering and return links.{% endcomment %}
+{% assign current_page = page.permalink | remove_first: "/" %}
+
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+    <head>
+        {% include 'meta.html' %}
+    </head>
+    <body id="top">
+        {% include 'header.html' %}
+
+        {% if current_page == "" %}
+            {% include 'hero.html' %}
+        {% endif %}
+
+        <main>
+            {{ content | replace: '<table>', '<div class="table-container"><table>' | replace: '</table>', '</table></div>' }}
+        </main>
+
+        {% include 'footer.html' %}
+    </body>
+</html>

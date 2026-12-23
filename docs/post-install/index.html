@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+    <head>
+        
+<meta charset="utf-8"/>
+<title>Post-install | LANBlue</title>
+<meta name="description" content="Post-install. Independent desktop documentation for secureblue.">
+<meta name="theme-color" content="#241f31">
+<meta name="color-scheme" content="dark light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Post-install | LANBlue">
+<meta property="og:description" content="Post-install. Independent desktop documentation for secureblue.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LANBlue">
+<meta name="apple-mobile-web-app-title" content="LANBlue">
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+<link rel="manifest" href="../assets/manifest.webmanifest">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../assets/main.css">
+<link rel="stylesheet" href="../style.css">
+
+    </head>
+    <body id="top">
+        
+<header>
+    <nav id="site-menu" aria-label="Sections">
+        <ul>
+            <li ><a class="brand" href="../index.html"><img src="../assets/icons/favicon.svg" alt=""/>LANBlue</a></li>
+            
+            <li aria-current="page"><a href="../post-install/index.html">Post-install</a></li>
+            
+            <li ><a href="../faq/index.html">FAQ</a></li>
+            
+            <li ><a href="../articles/index.html">Articles</a></li>
+            
+            <li ><a href="../qol/index.html">QoL</a></li>
+            
+        </ul>
+        <span class="theme" role="radiogroup" aria-label="Color theme" hidden><label title="Use system theme"><input type="radio" name="theme" value="system" aria-label="Use system theme"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></svg></label><label title="Light mode"><input type="radio" name="theme" value="light" aria-label="Light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></label><label title="Dark mode"><input type="radio" name="theme" value="dark" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.4A9.2 9.2 0 0 1 9.6 3.2a9.2 9.2 0 1 0 11.2 11.2Z"/></svg></label></span>
+    </nav>
+</header>
+
+
+        
+
+        <main>
+            <div class="reader-bar"><a class="back" href="../index.html">← Back to Home</a></div>
+<article><h1 id="post-install">Post-install</h1>
+<p class="priority">Essential</p>
+
+<h2 id="release-notifications">Subscribe to secureblue release notifications<a class="section-link" href="#release-notifications" aria-label="Copy link to Subscribe to secureblue release notifications" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h2>
+<p>Subscribing to release notifications is documented <a href="../faq/index.html#releases">here</a>.</p>
+<h2 id="secureboot">Enroll Secure Boot key<a class="section-link" href="#secureboot" aria-label="Copy link to Enroll Secure Boot key" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h2>
+<p>The secureblue Secure Boot key should automatically enroll after installation. If you have Secure Boot enabled in your BIOS, you will get a prompt during boot. In this prompt, select <code>Enroll MOK</code> and enter the password <code>secureblue</code>. If this fails or doesn't appear for whatever reason, you can manually enroll the key with the command below.</p>
+<pre><code>ujust enroll-secureblue-secure-boot-key
+</code></pre>
+<h2 id="kargs">Kernel arguments<a class="section-link" href="#kargs" aria-label="Copy link to Kernel arguments" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h2>
+<p>If you installed secureblue through the ISO installer, a stable set of kernel arguments is already preinstalled. Otherwise - for example if you rebased onto secureblue or securecore - you need to manually apply the kernel arguments to your system by running:</p>
+<pre><code>ujust set-kargs-hardening
+</code></pre>
+<div class="alert note">
+    <p>
+        <em>
+            <svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true" class="note">
+
+                    <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>
+
+            </svg>
+            Note
+        </em>
+    </p>
+
+            <p>
+                In either case, it is recommended that you consult our <a href="../articles/kargs.html">Kargs article</a> for additional information and guidance on tuning kernel arguments to your needs.
+            </p>
+
+</div>
+
+<h2 id="validation">Validation<a class="section-link" href="#validation" aria-label="Copy link to Validation" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h2>
+<p>To validate your secureblue setup, run:</p>
+<pre><code>ujust audit-secureblue
+</code></pre>
+<h2 id="faq">Read the FAQ<a class="section-link" href="#faq" aria-label="Copy link to Read the FAQ" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h2>
+<p>A lot of technical issues are covered in the <a href="../faq/index.html">FAQ</a>. For new users, the following topics are particularly important to read:</p>
+<ul>
+<li><a href="../faq/index.html#bluetooth">Why is Bluetooth disabled? How do I enable it?</a></li>
+<li><a href="../faq/index.html#xwayland">Why doesn’t my Xwayland app work?</a></li>
+<li><a href="../faq/index.html#standard-malloc">An app I use won’t start due to a malloc issue. How do I fix it?</a></li>
+<li><a href="../faq/index.html#appimage">Why don’t my appimages work?</a></li>
+<li><a href="../faq/index.html#vpn">How do I install my VPN?</a></li>
+<li><a href="../faq/index.html#container-userns">Why am I unable to start containers?</a></li>
+</ul>
+<p class="priority">Recommended</p>
+
+<h2 id="flatpak-permissions-tuning">Flatpak Permissions Tuning<a class="section-link" href="#flatpak-permissions-tuning" aria-label="Copy link to Flatpak Permissions Tuning" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h2>
+<p>Consult our <a href="../articles/flatpak.html">Flatpak article</a> for guidance on tuning Flatpak permissions.</p>
+<h2 id="booting-from-usb">Disable booting from USB<a class="section-link" href="#booting-from-usb" aria-label="Copy link to Disable booting from USB" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h2>
+<p>Some manufacturers allow firmware changes from live systems.</p>
+<p>To access your device's BIOS/UEFI screen to disable booting from USB, you can run:</p>
+<pre><code>ujust bios
+</code></pre>
+<h2 id="usbguard">Setup USBGuard<a class="section-link" href="#usbguard" aria-label="Copy link to Setup USBGuard" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h2>
+<p>This will generate a policy based on your currently attached USB devices and block all others, then enable usbguard.</p>
+<pre><code>ujust setup-usbguard
+</code></pre>
+<h2 id="wheel">Create a separate wheel account for admin purposes<a class="section-link" href="#wheel" aria-label="Copy link to Create a separate wheel account for admin purposes" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h2>
+<p>Creating a dedicated wheel user and removing wheel from your primary user helps prevent certain privilege escalation attack vectors and password sniffing. You don't need to log in using your wheel user to use it for privileged operations. When logged in as your non-wheel user, Polkit will prompt you to authenticate as your wheel user as needed, or when requested by calling <code>run0</code>.</p>
+<p>Running the command below will automatically setup an admin account and ask you to select a password for it.</p>
+<pre><code>ujust create-admin
+</code></pre>
+<h2 id="dns">Configure system DNS<a class="section-link" href="#dns" aria-label="Copy link to Configure system DNS" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h2>
+<p>The command below will interactively set up system DNS resolution for Unbound, and optionally set the resolver for Trivalent via management policy. Choose <strong>Configure global DNS.</strong></p>
+<pre><code>ujust dns-selector
+</code></pre>
+<div class="alert warning">
+    <p>
+        <em>
+            <svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true" class="warning">
+
+                    <path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path>
+
+            </svg>
+            Warning
+        </em>
+    </p>
+
+            <p>
+                If you intend to use a VPN, use the system default DNS. You may also have to use systemd&#8209;resolved with <code>ujust dns-selector resolver resolved</code>. This will ensure your system uses the VPN provided resolver to prevent DNS leaks. Especially avoid setting the Trivalent DNS over HTTPS policy in this case.
+            </p>
+
+</div>
+
+<h2 id="mac-randomization">Toggle MAC address randomization<a class="section-link" href="#mac-randomization" aria-label="Copy link to Toggle MAC address randomization" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h2>
+<p>Toggle system-wide MAC address randomization in NetworkManager between <code>random</code> and <code>permanent</code> using the command below. Disabling MAC randomization can help with network compatibility issues, especially in enterprise or captive portal environments. Enabling it improves privacy by preventing tracking across networks.</p>
+<pre><code>ujust toggle-mac-randomization
+</code></pre>
+<h2 id="bash">Bash environment lockdown<a class="section-link" href="#bash" aria-label="Copy link to Bash environment lockdown" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h2>
+<p>To mitigate <a href="https://github.com/Aishou/wayland-keylogger">LD_PRELOAD attacks</a>, run the command below. Note that this is only effective against opportunistic malware and is a weak stopgap until we develop improved SELinux policies for the home directory.</p>
+<pre><code>ujust toggle-bash-environment-lockdown
+</code></pre>
+<h2 id="luks-hardware-unlock">LUKS Hardware-Unlock<a class="section-link" href="#luks-hardware-unlock" aria-label="Copy link to LUKS Hardware-Unlock" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h2>
+<p>There are two options available for hardware-based unlocking. You can either enroll FIDO2 or TPM2 for your LUKS volume. FIDO2 enrollment is preferable if you own a hardware security key. It's recommended that you choose only one of these, and not both at the same time.</p>
+<h3 id="luks-fido2">LUKS FIDO2 Unlock</h3>
+<p>To enable FIDO2 LUKS unlocking with your FIDO2 security key, run:</p>
+<pre><code>ujust setup-luks-fido2-unlock
+</code></pre>
+<h3 id="luks-tpm2">LUKS TPM2 Unlock</h3>
+<div class="alert warning">
+    <p>
+        <em>
+            <svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true" class="warning">
+
+                    <path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path>
+
+            </svg>
+            Warning
+        </em>
+    </p>
+
+            <p>
+                If you have an AMD CPU, check your firmware settings to make sure it is using a dedicated TPM device or a Pluton Chip. If not and it is using an fTPM (firmware TPM), skip this step. If you do not know what this means or are unsure, just skip this step.
+            </p>
+
+</div>
+
+<p>To enable TPM2 LUKS unlocking, run:</p>
+<pre><code>ujust setup-luks-tpm-unlock
+</code></pre>
+<p>Type <code>Y</code> when asked if you want to set a PIN.</p>
+<h2 id="trivalent-flags">Trivalent Flags<a class="section-link" href="#trivalent-flags" aria-label="Copy link to Trivalent Flags" title="Copy link to this section"><svg aria-hidden="true"><use href="#link-icon"/></svg></a></h2>
+<p>The included <a href="https://github.com/secureblue/Trivalent">Trivalent</a> browser has some additional settings in <code>chrome://flags</code> you may want to set for additional hardening and convenience (can cause functionality issues in some cases).</p>
+<p>You can read about these settings in the <a href="https://github.com/secureblue/Trivalent?tab=readme-ov-file#post-install">Trivalent post-install</a> instructions.</p><hr><p>LANBlue adapted this page from <a href="https://secureblue.dev/post-install">the original</a> by
+The Secureblue Authors under <a href="../LICENSE.txt">Apache 2.0</a>.</p></article>
+<div class="reader-bar bottom"><a class="back" href="../index.html">← Back to Home</a><a href="#top">Back to top ↑</a></div><svg width="0" height="0" aria-hidden="true" class="icon-defs">
+<symbol id="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+<path d="M10 6.5 13.5 3A5.3 5.3 0 0 1 21 10.5L17.5 14M6.5 10 3 13.5A5.3 5.3 0 0 0 10.5 21l3.5-3.5M8 16l8-8"/>
+</symbol></svg>
+<script src="../section-links.js"></script>
+        </main>
+
+        
+<footer>
+    <a href="../index.html"><img src="../assets/icons/favicon.svg" width="108" height="108" alt=""/>LANBlue</a>
+    <p>Independent community guide. Unaffiliated with the <a href="https://secureblue.dev/">secureblue project</a>.</p>
+    <p class="provenance"><span>Based on <a href="https://github.com/secureblue/secureblue.dev/tree/f2a7d6a287f3e02f8854bf0f0487110c33b7f7b3">docs from 8 Dec 2026</a></span> <span><a href="https://github.com/secureblue/secureblue/tree/7aeea6d15953680cae7a0146eed3df8a2bbb8867">OS sources</a> checked 18 Dec 2026</span> <span>Local system secureblue Silverblue 45.20261217.0</span></p>
+    <ul id="social">
+        <li><a href="../NOTICE.txt">Credits</a></li>
+        <li><a href="../LICENSE.txt">Apache 2.0</a></li>
+        <li><a href="../LICENSE.GrapheneOS.txt">GrapheneOS notice</a></li>
+    </ul>
+</footer>
+
+    </body>
+</html>

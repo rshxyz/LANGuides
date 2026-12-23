@@ -1,0 +1,33 @@
+LANBlue
+Independent desktop documentation for secureblue
+LANBlue is unaffiliated with the secureblue project.
+
+Source material and site design
+Copyright 2024-2026 The Secureblue Authors
+https://github.com/secureblue/secureblue.dev
+Apache License, Version 2.0 (LICENSE.txt)
+
+LANBlue adapts the website templates, presentation, navigation, links and
+selected documentation. LANBlue supplies its own branding, desktop guides,
+search, appearance controls and offline build. The original project names
+in the documentation identify the projects being described.
+
+LANBlue removed screenshot metadata and embedded export metadata from
+the build architecture diagram. The images look the same. Original assets
+and attribution are available from The Secureblue Authors at
+https://github.com/secureblue/secureblue.dev/tree/f2a7d6a287f3e02f8854bf0f0487110c33b7f7b3/assets
+
+Parts of the layout and CSS originate with GrapheneOS.
+Copyright © 2014-2024 GrapheneOS
+The original permission notice is in LICENSE.GrapheneOS.txt.
+
+The SSH client and server examples adapt GrapheneOS infrastructure.
+Copyright © 2014-2026 GrapheneOS
+https://github.com/GrapheneOS/infrastructure/tree/2c336d6c721302e07047800a3cab5896337202e8/etc/ssh
+The MIT permission notice in LICENSE.GrapheneOS.txt applies to these examples.
+
+The VM device checklist shortens and adapts Tavi's article for desktop users.
+Stripping libvirt machines for security, Divested Computing, 27 August 2026
+https://divested.dev/pages/blog-2026-08-27-stripped_machines
+The adapted checklist is licensed under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/

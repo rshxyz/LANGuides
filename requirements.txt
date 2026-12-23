@@ -1,0 +1,2 @@
+Markdown==3.11.4
+python-liquid==2.3.7
