@@ -1,5 +1,7 @@
 # LANBlue
 
+[**Read LANBlue online**](https://rshxyz.github.io/LANGuides/) · [Post-install](https://rshxyz.github.io/LANGuides/post-install/) · [FAQ](https://rshxyz.github.io/LANGuides/faq/) · [Articles](https://rshxyz.github.io/LANGuides/articles/) · [QoL](https://rshxyz.github.io/LANGuides/qol/)
+
 LANBlue is an unofficial desktop guide to secureblue. To read it offline, download the repository, extract it and open `docs/index.html` in a browser. Search works offline. The source dates and OS build on each page identify the basis of the guide. Some procedures depend on your hardware, prior settings or desktop.
 
 For contributors, [Writing for LANBlue](EDITORIAL.md) covers the article structure and examples. [LANBlue page design](DESIGN.md) covers layout, navigation and review.
@@ -102,7 +104,7 @@ When replacing screenshots or diagrams, check for capture times, window titles a
 
 ## Hosting and credits
 
-The generated `docs/` folder uses relative links and includes `.nojekyll` for GitHub Pages. To publish from the `LANGuides` repository, choose **Settings → Pages → Deploy from a branch**, then select `main` and `/docs`. The project path is `/LANGuides/`. A Pages site on a personal account is public even when the repository is private. [Check GitHub’s publishing options](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) before enabling it.
+GitHub Pages publishes `/docs` from the `main` branch at `/LANGuides/`. Rebuild the site and include the updated `docs/` files when publishing edits. Relative links and `.nojekyll` keep the same build usable online and offline.
 
 **Before committing locally**, copy your GitHub `noreply` address from [email settings](https://github.com/settings/emails). In LANBlue, [set the email for this repository only](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address#setting-your-email-address-for-a-single-repository) with `git config --local user.email "YOUR_NOREPLY_ADDRESS"`, replacing the placeholder. Run `git var GIT_AUTHOR_IDENT` and `git var GIT_COMMITTER_IDENT` locally. Verify both show the `noreply` address and a name you want public.
 
