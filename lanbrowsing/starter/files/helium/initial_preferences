@@ -1,0 +1,54 @@
+{
+  "autofill": {
+    "payment_card_benefits": true,
+    "payment_cvc_storage": true
+  },
+  "automated_password_change_enabled": true,
+  "credentials_enable_autosignin": false,
+  "custom_handlers": {
+    "enabled": true
+  },
+  "download_bubble": {
+    "partial_view_enabled": true
+  },
+  "enable_a_ping": false,
+  "enable_do_not_track": false,
+  "media_router": {
+    "media_remoting": {
+      "enabled": true
+    }
+  },
+  "optimization_guide": {
+    "contextual_cueing_setting_state": 0
+  },
+  "privacy_sandbox": {
+    "first_party_sets_enabled": false
+  },
+  "profile": {
+    "default_content_setting_values": {
+      "anti_abuse": 1,
+      "ar": 3,
+      "auto_picture_in_picture": 3,
+      "background_sync": 1,
+      "captured_surface_control": 3,
+      "midi_sysex": 3,
+      "nfc_devices": 3,
+      "payment_handler": 1,
+      "sound": 1,
+      "storage_access": 3,
+      "vr": 3,
+      "web_app_installation": 3,
+      "webid_api": 1
+    }
+  },
+  "safety_hub": {
+    "unused_site_permissions_revocation": {
+      "enabled": true
+    }
+  },
+  "webkit": {
+    "webprefs": {
+      "encrypted_media_enabled": true
+    }
+  }
+}

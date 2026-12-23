@@ -1,0 +1,64 @@
+{
+  "autofill": {
+    "payment_card_benefits": false,
+    "payment_cvc_storage": false
+  },
+  "automated_password_change_enabled": false,
+  "credentials_enable_autosignin": false,
+  "custom_handlers": {
+    "enabled": false
+  },
+  "default_search_provider_data": {
+    "template_url_data": {
+      "short_name": "DuckDuckGo",
+      "keyword": "duckduckgo.com",
+      "url": "https://duckduckgo.com/?q={searchTerms}",
+      "new_tab_url": "https://duckduckgo.com/chrome_newtab",
+      "prepopulate_id": 92,
+      "safe_for_autoreplace": true
+    }
+  },
+  "download_bubble": {
+    "partial_view_enabled": true
+  },
+  "enable_a_ping": false,
+  "enable_do_not_track": false,
+  "media_router": {
+    "media_remoting": {
+      "enabled": false
+    }
+  },
+  "optimization_guide": {
+    "contextual_cueing_setting_state": 2
+  },
+  "privacy_sandbox": {
+    "first_party_sets_enabled": false
+  },
+  "profile": {
+    "default_content_setting_values": {
+      "anti_abuse": 2,
+      "ar": 2,
+      "auto_picture_in_picture": 2,
+      "background_sync": 2,
+      "captured_surface_control": 2,
+      "midi_sysex": 2,
+      "nfc_devices": 2,
+      "payment_handler": 2,
+      "sound": 1,
+      "storage_access": 2,
+      "vr": 2,
+      "web_app_installation": 2,
+      "webid_api": 2
+    }
+  },
+  "safety_hub": {
+    "unused_site_permissions_revocation": {
+      "enabled": true
+    }
+  },
+  "webkit": {
+    "webprefs": {
+      "encrypted_media_enabled": false
+    }
+  }
+}

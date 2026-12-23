@@ -1,4 +1,4 @@
-"""Build a static, offline-readable LANBlue site in docs/ for GitHub Pages."""
+"""Build a static, offline-readable LANGuides site in docs/ for GitHub Pages."""
 from datetime import date
 from html import escape, unescape
 from html.parser import HTMLParser
@@ -11,6 +11,7 @@ from urllib.parse import urljoin, urlsplit
 from markdown import Markdown
 
 import reference_pages as refs
+from build_browsing import build_browsing
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "docs"
@@ -46,8 +47,20 @@ def section_link(anchor, heading):
             '<svg aria-hidden="true"><use href="#link-icon"/></svg></a>')
 
 
-def page(title, body, links, current=None, local=False):
-    root = "../" if current else ""
+def site_menu(root, active, section=False):
+    """Use the same guide switcher and appearance controls at every depth."""
+    items = [
+        ("guides", "LANGuides", "index.html"),
+        ("lanblue", "LANBlue", "lanblue.html"),
+        ("lanbrowsing", "LANBrowsing", "lanbrowsing.html"),
+    ]
+    return refs.templates().get_template("header.html").render(
+        root=root, items=items, active=active, section=section).strip()
+
+
+def page(title, body, links, current=None, local=False, reference_only=False):
+    hub = current == "guides"
+    root = "../" if current in SECTIONS else ""
     # FAQ questions sit one level below their groups. Keep deeper anchors without icons.
     levels = "23" if current == "faq" else "2"
     body = re.sub(
@@ -60,18 +73,9 @@ def page(title, body, links, current=None, local=False):
 <path d="M10 6.5 13.5 3A5.3 5.3 0 0 1 21 10.5L17.5 14M6.5 10 3 13.5A5.3 5.3 0 0 0 10.5 21l3.5-3.5M8 16l8-8"/>
 </symbol></svg>"""
         body += f'\n<script src="{root}section-links.js"></script>'
-    themes = [
-        ("system", "Use system theme", '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/>'),
-        ("light", "Light mode", '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>'),
-        ("dark", "Dark mode", '<path d="M20.8 14.4A9.2 9.2 0 0 1 9.6 3.2a9.2 9.2 0 1 0 11.2 11.2Z"/>'),
-    ]
-    picker = "".join(
-        f'<label title="{label}"><input type="radio" name="theme" value="{value}" aria-label="{label}">'
-        f'<svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg></label>'
-        for value, label, icon in themes
-    )
-    picker = f'<span class="theme" role="radiogroup" aria-label="Color theme" hidden>{picker}</span>'
-    sections = [dict(key=key, label=label, path=links[key]) for key, label in SECTIONS.items()]
+
+    sections = [] if hub else [dict(key=key, label=label, path=links[key])
+                              for key, label in SECTIONS.items()]
     tab_title = f"{title} LANBlue" if local else f"{title} | LANBlue"
     if current == "articles" and not local and title != "Articles":
         tab_title = f"{title} reference | LANBlue"
@@ -80,9 +84,15 @@ def page(title, body, links, current=None, local=False):
         "description": f"{title}. Independent desktop documentation for secureblue.",
         "permalink": "/" + (current or ""),
     }
-    return refs.templates().get_template("page.html").render(
-        page=metadata, root=root, sections=sections, picker=picker,
-        provenance=provenance(), content=body).strip() + "\n"
+    if hub:
+        metadata.update(title="LANGuides | Linux desktop and browser guides",
+                        description="Set up secureblue and compare browser settings for Chrome on Linux.")
+    html = refs.templates().get_template("page.html").render(
+        page=metadata, root=root, sections=sections, reference_only=reference_only,
+        site_menu=site_menu(root, "guides" if hub else "lanblue", section=current in SECTIONS),
+        site="LANGuides" if hub else "LANBlue", hub=hub,
+        provenance="" if hub else provenance(), content=body).strip() + "\n"
+    return re.sub(r"(?m)^[ \t]+$", "", html)
 
 
 def article_body(html, parent, label, local=False):
@@ -225,9 +235,8 @@ def catalog(html, guides, key="articles"):
 def format_faq(html):
     """Keep every answer readable with scripts disabled and support live filtering."""
     intro, *groups = re.split(r'(?=<h2 id=")', html)
-    count = html.count("<h3 ")
-    result = [intro, f"""<input type="search" id="filter" aria-label="Filter FAQ" placeholder="Filter {count} questions" hidden>
-<p id="no-answers" role="status" hidden>No matching questions.</p>"""]
+    result = [intro, """<input type="search" id="filter" aria-label="Filter FAQ" placeholder="Filter questions" hidden>
+<p id="no-answers" role="status" hidden>No matching questions. <span class="local-only">Try including the secureblue reference.</span></p>"""]
     for group in groups:
         title, *answers = re.split(r'(?=<h3 id=")', group.removesuffix("<hr>\n"))
         if not answers:
@@ -240,15 +249,16 @@ def format_faq(html):
 
 def render_references(records, routes, links, guides):
     search = {key: [] for key in SECTIONS}
+    catalogs = {key: [] for key in SECTIONS}
     edited = {routes[u] for u, (meta, _) in records.items() if meta["edited"]}
     for u, (title, html) in records.items():
         key = u.split("/")[1]
         url = routes[u]
-        parent, label = "../index.html", "Home"
+        parent, label = "../lanblue.html", "LANBlue"
         if u.startswith("/articles/"):
             parent, label = "../" + links["articles"], "Articles"
         if u == "/articles":
-            html, preview = catalog(html, guides | edited)
+            html, catalogs[key] = catalog(html, guides | edited)
         else:
             marked = set(re.findall(r'<h[1-4] id="([^"]+)">[^\n]*?<small class="edition">', html))
             for target, name, text in refs.sections(html, url):
@@ -256,28 +266,26 @@ def render_references(records, routes, links, guides):
                     name = title["name"] + " · " + name
                 local = url in edited or target.split("#", 1)[1] in marked
                 search[key].append(entry(target, name, text, local=local))
+                if local and key in ("faq", "post-install"):
+                    catalogs[key].append(f'<li><a href="{target}">{escape(name)}{refs.EDITION}</a></li>')
         html = section_versions(html)
         if u == "/faq":
             html = format_faq(html)
         html += f"""<hr><p>LANBlue adapted this page from <a href="https://secureblue.dev{u}">the original</a> by
 The Secureblue Authors under <a href="../LICENSE.txt">Apache 2.0</a>.</p>"""
         body = article_body(html, parent, label)
-        if u == "/faq":
-            body += '<script src="../search.js"></script>'
-        (OUT / url).write_text(page(title["name"], body, links, key, local=url in edited))
-    return search, preview
+        (OUT / url).write_text(page(title["name"], body, links, key, local=url in edited,
+                                    reference_only=refs.EDITION not in html))
+    return search, catalogs
 
 
-def section(key, guides, extras, links, labels, catalogs):
+def section(key, guides, extras, links, catalogs):
     name = "Quality of life" if key == "qol" else SECTIONS[key]
     entries = [item for _, _, questions in guides for item in questions] + extras
-    if key in catalogs:
-        preview = catalogs[key]
-    else:
-        preview = [f'<li><a href="{path}">{escape(title)}{refs.EDITION}</a></li>'
-                   for path, title, _ in guides]
-        if key in labels:
-            preview.insert(0, f'<li><a href="{links[key]}">{labels[key]}</a></li>')
+    preview = list(catalogs[key])
+    if key in ("faq", "post-install"):
+        preview.extend(f'<li><a href="{path}">{escape(title)}{refs.EDITION}</a></li>'
+                       for path, title, _ in guides)
     return f"""<section id="{key}">
 <h2><a href="{links[key]}">{name}</a>{section_link(key, name)}</h2>
 <ul class="preview">{''.join(preview)}</ul>
@@ -287,11 +295,9 @@ def section(key, guides, extras, links, labels, catalogs):
 
 def home(sections):
     return f"""<label id="search" hidden>
-<input type="search" aria-label="Search all four sections" placeholder="Search questions, commands or errors"></label>
-<p class="key">{refs.EDITION} marks our additions and edits to the original documentation.</p>
+<input type="search" aria-label="Search LANBlue" placeholder="Search guides and questions"></label>
 <div class="sections">{''.join(sections)}</div>
-<p hidden id="empty" role="status">No matches. Try a shorter phrase.</p>
-<script src="search.js"></script>"""
+<p hidden id="empty" role="status">No matches. <span class="local-only">Try including the secureblue reference.</span></p>"""
 
 
 def site_css(source):
@@ -301,6 +307,8 @@ def site_css(source):
     css = css.replace('font-family: Roboto, sans-serif;', 'font-family: system-ui, sans-serif;')
     css = css.replace('font-family: "Roboto Mono", monospace;', 'font-family: ui-monospace, monospace;')
     css = css.replace('url("/assets/', 'url("./').replace('#secureblue ', '#lanblue ')
+    # menu.css supplies the shared header on both guides.
+    css = re.sub(r"(?m)^#site-menu[^{}]*\{[^{}]*\}\s*", "", css)
     # Reuse the same dark rules for the system preference and manual switch.
     pattern = r"(?ms)^@media \(prefers-color-scheme: dark\) \{(.*?)^\}"
     def themes(match):
@@ -315,16 +323,25 @@ def site_css(source):
 
 
 class Links(HTMLParser):
-    def __init__(self, html):
+    def __init__(self, html, *, browsing=False):
+        self.browsing = browsing
+        self.scripts = {prefix + name for prefix in ("", "../")
+                        for name in ("theme.js", "search.js", "section-links.js")}
+        if browsing:
+            self.scripts.update(("lanbrowsing/app.js", "lanbrowsing/data.js"))
         super().__init__()
         self.ids, self.links = set(), []
         self.feed(html)
 
     def handle_starttag(self, tag, attrs):
+        # LANBrowsing switches views using fragment names as well as element IDs.
+        if self.browsing and tag == "button" and (route := dict(attrs).get("data-view")):
+            self.ids.add(route)
+            if route == "configuration-audit":
+                self.ids.add(route + "/local")
         if tag in ("iframe", "object", "embed", "base") or (
                 tag == "script" and (len(attrs) != 1 or attrs[0][0] != "src" or
-                                     attrs[0][1] not in ("theme.js", "../theme.js", "search.js", "../search.js",
-                                                         "section-links.js", "../section-links.js"))):
+                                     attrs[0][1] not in self.scripts)):
             raise ValueError(f"Unexpected active element {tag}")
         for name, value in attrs:
             if name.startswith("on") or (name == "src" and urlsplit(value).scheme):
@@ -338,7 +355,8 @@ class Links(HTMLParser):
 
 
 def validate():
-    pages = {p: Links(p.read_text()) for p in OUT.rglob("*.html")}
+    pages = {p: Links(p.read_text(), browsing=p == OUT / "lanbrowsing.html")
+             for p in OUT.rglob("*.html")}
     for page_path, parsed in pages.items():
         for href in parsed.links:
             url = urlsplit(href)
@@ -377,7 +395,7 @@ def build():
         "faq": f'Full FAQ · {records["/faq"][1].count("<h3 ")} questions',
     }
     OUT.mkdir(exist_ok=True)
-    for filename in ("style.css", "search.js", "theme.js", "section-links.js", "LICENSE.txt", "LICENSE.GrapheneOS.txt", "NOTICE.txt"):
+    for filename in ("menu.css", "style.css", "search.js", "theme.js", "section-links.js", "LICENSE.txt", "LICENSE.GrapheneOS.txt", "NOTICE.txt"):
         shutil.copyfile(ROOT / filename, OUT / filename)
     shutil.copytree(ROOT / "assets", OUT / "assets", dirs_exist_ok=True)
     (OUT / ".nojekyll").touch()
@@ -386,17 +404,21 @@ def build():
     (OUT / "assets/main.css").write_text(site_css((assets / "main.css").read_text()))
     for key in groups:
         (OUT / key).mkdir(exist_ok=True)
-    extras, articles = render_references(records, routes, links, guides)
+    extras, catalogs = render_references(records, routes, links, guides)
     title, html = guide_markup(qol_index)
     html, qol = catalog(html, {url for url in guides if url.startswith("qol/")}, "qol")
-    body = article_body(html, "../index.html", "Home")
+    body = article_body(html, "../lanblue.html", "LANBlue")
     (OUT / links["qol"]).write_text(page(title["name"], body, links, "qol"))
-    catalogs = {"articles": articles, "qol": qol}
+    catalogs["qol"] = qol
+    for key, label in labels.items():
+        catalogs[key].append(f'<li><a href="{links[key]}">{label}</a></li>')
     sections = []
     for key, paths in groups.items():
         section_guides = [render_guide(path, links, originals) for path in paths]
-        sections.append(section(key, section_guides, extras[key], links, labels, catalogs))
-    (OUT / "index.html").write_text(page("Help with secureblue", home(sections), links))
+        sections.append(section(key, section_guides, extras[key], links, catalogs))
+    (OUT / "lanblue.html").write_text(page("Help with secureblue", home(sections), links))
+    (OUT / "index.html").write_text(page("LANGuides", (ROOT / "guides.html").read_text(), {}, "guides"))
+    build_browsing(OUT, site_menu("", "lanbrowsing"))
     validate()
     print(f"Built {len(guides)} guides and {len(records)} reference pages. "
           f"Paired articles: {len(originals)}. Verified local links in {OUT}")

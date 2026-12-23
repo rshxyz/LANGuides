@@ -1,0 +1,167 @@
+{
+  "AccessibilityImageLabelsEnabled": false,
+  "AdsSettingForIntrusiveAdsSites": 2,
+  "AIModeSettings": 1,
+  "AllowBackForwardCacheForCacheControlNoStorePageEnabled": false,
+  "AlternateErrorPagesEnabled": false,
+  "AlwaysOpenPdfExternally": false,
+  "AudioCaptureAllowed": false,
+  "AudioSandboxEnabled": true,
+  "AutofillAddressEnabled": false,
+  "AutofillCreditCardEnabled": false,
+  "AutofillGenAiSettings": 2,
+  "AutofillPredictionSettings": 2,
+  "AutofillSettings": [
+    {
+      "blocked_types": [
+        "all"
+      ],
+      "url_pattern": "*"
+    }
+  ],
+  "AutomatedPasswordChangeSettings": 2,
+  "AutomaticFullscreenBlockedForUrls": [
+    "*"
+  ],
+  "BackgroundModeEnabled": false,
+  "BlockExternalExtensions": true,
+  "BlockThirdPartyCookies": true,
+  "BookmarkBarEnabled": true,
+  "BrowserLabsEnabled": false,
+  "BrowserNetworkTimeQueriesEnabled": false,
+  "BrowserSignin": 0,
+  "BuiltInAIAPIsEnabled": false,
+  "ChromeSuggestionsSettings": 1,
+  "CreateThemesSettings": 2,
+  "DefaultAutomaticDownloadsSetting": 3,
+  "DefaultClipboardSetting": 2,
+  "DefaultFileSystemReadGuardSetting": 2,
+  "DefaultFileSystemWriteGuardSetting": 2,
+  "DefaultGeolocationSetting": 2,
+  "DefaultIdleDetectionSetting": 2,
+  "DefaultImagesSetting": 1,
+  "DefaultInsecureContentSetting": 2,
+  "DefaultLocalFontsSetting": 2,
+  "DefaultMediaStreamSetting": 2,
+  "DefaultNotificationsSetting": 2,
+  "DefaultPopupsSetting": 2,
+  "DefaultSensorsSetting": 2,
+  "DefaultSerialGuardSetting": 2,
+  "DefaultWebBluetoothGuardSetting": 2,
+  "DefaultWebHidGuardSetting": 2,
+  "DefaultWebUsbGuardSetting": 2,
+  "DefaultWindowManagementSetting": 2,
+  "DesktopSharingHubEnabled": false,
+  "DevToolsGenAiSettings": 2,
+  "DnsOverHttpsMode": "off",
+  "DomainReliabilityAllowed": false,
+  "DownloadRestrictions": 0,
+  "EnableMediaRouter": false,
+  "EnableUnsafeSwiftShader": false,
+  "EncryptedClientHelloEnabled": true,
+  "FeedbackSurveysEnabled": false,
+  "GeminiActOnWebSettings": 1,
+  "GeminiChromeFileUploadSettings": 1,
+  "GeminiSparkSettings": 1,
+  "GenAILocalFoundationalModelSettings": 1,
+  "HardwareAccelerationModeEnabled": false,
+  "HelpMeWriteSettings": 2,
+  "HighEfficiencyModeEnabled": false,
+  "HttpsOnlyMode": "force_enabled",
+  "LocalNetworkAccessBlockedForUrls": [
+    "*"
+  ],
+  "MetricsReportingEnabled": false,
+  "NativeMessagingBlocklist": [
+    "*"
+  ],
+  "NetworkPredictionOptions": 2,
+  "NetworkServiceSandboxEnabled": true,
+  "NTPCardsVisible": false,
+  "NTPOutlookCardVisible": false,
+  "NTPSharepointCardVisible": false,
+  "OriginKeyedProcessesEnabled": true,
+  "PartitionedBlobUrlUsage": true,
+  "PasswordLeakDetectionEnabled": false,
+  "PasswordManagerEnabled": false,
+  "PasswordManagerPasskeysEnabled": false,
+  "PaymentMethodQueryEnabled": false,
+  "PrintingEnabled": false,
+  "PrivacySandboxAdMeasurementEnabled": false,
+  "PrivacySandboxAdTopicsEnabled": false,
+  "PrivacySandboxPromptEnabled": false,
+  "PrivacySandboxSiteEnabledAdsEnabled": false,
+  "PromotionsEnabled": false,
+  "PromptForDownloadLocation": false,
+  "RemoteDebuggingAllowed": false,
+  "RestoreOnStartup": 1,
+  "SafeBrowsingDeepScanningEnabled": false,
+  "SafeBrowsingProtectionLevel": 0,
+  "SafeBrowsingSurveysEnabled": false,
+  "ScreenCaptureAllowed": false,
+  "SearchContentSharingSettings": 1,
+  "SearchSuggestEnabled": false,
+  "ShoppingListEnabled": false,
+  "ShowFullUrlsInAddressBar": true,
+  "SideSearchEnabled": false,
+  "SitePerProcess": true,
+  "SmartTabSharingSettings": 1,
+  "SpellcheckEnabled": false,
+  "SpellCheckServiceEnabled": false,
+  "SyncDisabled": true,
+  "TabCompareSettings": 2,
+  "ThirdPartyAiChatSettings": 1,
+  "TranslateEnabled": false,
+  "TryOnYouSettings": 2,
+  "UrlKeyedAnonymizedDataCollectionEnabled": false,
+  "UserDataSnapshotRetentionLimit": 3,
+  "UserFeedbackAllowed": false,
+  "VideoCaptureAllowed": false,
+  "VoiceTypingSettings": 2,
+  "WebRtcIPHandling": "disable_non_proxied_udp",
+  "WebRtcTextLogCollectionAllowed": false,
+  "CookiesAllowedForUrls": [
+    "[*.]shop.example",
+    "[*.]video.example",
+    "https://duckduckgo.com:443"
+  ],
+  "DefaultCookiesSetting": 4,
+  "DefaultJavaScriptJitSetting": 2,
+  "DefaultJavaScriptOptimizerSetting": 2,
+  "DefaultJavaScriptSetting": 1,
+  "Disable3DAPIs": true,
+  "ExtensionSettings": {
+    "*": {
+      "allowed_types": [
+        "extension",
+        "theme"
+      ],
+      "blocked_permissions": [
+        "userScripts"
+      ],
+      "runtime_blocked_hosts": [
+        "*://*"
+      ]
+    },
+    "ddkjiahejlhfcafbddmgiahcphecmpfh": {
+      "installation_mode": "allowed",
+      "runtime_allowed_hosts": [],
+      "runtime_blocked_hosts": [],
+      "toolbar_pin": "force_pinned",
+      "update_url": "https://clients2.google.com/service/update2/crx"
+    },
+    "eimadpbcbfnmbkopoojfekhnkhdbieeh": {
+      "installation_mode": "allowed",
+      "runtime_allowed_hosts": [],
+      "runtime_blocked_hosts": [],
+      "toolbar_pin": "force_pinned",
+      "update_url": "https://clients2.google.com/service/update2/crx"
+    }
+  },
+  "JavaScriptJitAllowedForSites": [
+    "[*.]bank.example"
+  ],
+  "JavaScriptOptimizerAllowedForSites": [
+    "https://vault.example:443"
+  ]
+}

@@ -1,12 +1,11 @@
-{% comment %}LANBlue replaced the secureblue site links, branding and appearance controls.{% endcomment %}
-<header>
-    <nav id="site-menu" aria-label="Sections">
-        <ul>
-            <li {% if current_page == "" %}aria-current="page"{% endif %}><a class="brand" href="{{ root }}index.html"><img src="{{ root }}assets/icons/favicon.svg" alt=""/>LANBlue</a></li>
-            {% for item in sections %}
-            <li {% if item.key == current_page %}aria-current="page"{% endif %}><a href="{{ root }}{{ item.path }}">{{ item.label }}</a></li>
-            {% endfor %}
-        </ul>
-        {{ picker }}
-    </nav>
-</header>
+{% comment %}LANGuides adapted the secureblue navigation for both guides and the shared theme picker.{% endcomment %}
+<nav id="site-menu" aria-label="LANGuides">
+{% for item in items %}
+    <a href="{{ root }}{{ item[2] }}"{% if item[0] == active %} aria-current="{% if section %}true{% else %}page{% endif %}"{% endif %}>{% if forloop.first %}<img src="{{ root }}assets/icons/favicon.svg" alt=""/>{% endif %}{{ item[1] }}</a>
+{% endfor %}
+    <span class="theme" role="radiogroup" aria-label="Color theme" hidden>
+        <label title="Use system theme"><input type="radio" name="theme" value="system" aria-label="Use system theme"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></svg></label>
+        <label title="Light mode"><input type="radio" name="theme" value="light" aria-label="Light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></label>
+        <label title="Dark mode"><input type="radio" name="theme" value="dark" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.4A9.2 9.2 0 0 1 9.6 3.2a9.2 9.2 0 1 0 11.2 11.2Z"/></svg></label>
+    </span>
+</nav>

@@ -1,0 +1,28 @@
+Operating system,Browser,Version,Configuration,Visit,Scripts executed,HTTP script requests,Disk HTTP cache files with marker,tmpfs HTTP cache files with marker,Other files with marker,Disk HTTP cache bytes,tmpfs HTTP cache bytes,Cache errors in log,Initial preference checks passed
+AlmaLinux 10.3,Google Chrome,159.0.8154.58,LANBrowsing default,First load,8,8,8,0,0,2101024,0,No,Yes
+AlmaLinux 10.3,Google Chrome,159.0.8154.58,LANBrowsing default,After Chrome restart,8,0,8,0,0,2101024,0,No,Yes
+AlmaLinux 10.3,Google Chrome,159.0.8154.58,LANBrowsing tmpfs via managed DiskCacheDir,First load,8,8,0,8,0,0,2101024,No,Yes
+AlmaLinux 10.3,Google Chrome,159.0.8154.58,LANBrowsing tmpfs via managed DiskCacheDir,After Chrome restart,8,0,0,8,0,0,2101024,No,Yes
+AlmaLinux 10.3,Google Chrome,159.0.8154.58,LANBrowsing tmpfs via managed DiskCacheDir,After clearing temporary cache directory and restarting Chrome,8,8,0,8,0,0,2101024,No,Yes
+AlmaLinux 10.3,Google Chrome,159.0.8154.58,LANBrowsing managed /dev/null,First load,8,8,0,0,0,0,0,Yes,Yes
+AlmaLinux 10.3,Google Chrome,159.0.8154.58,LANBrowsing managed /dev/null,After Chrome restart,8,8,0,0,0,0,0,Yes,Yes
+AlmaLinux 10.3,Google Chrome,159.0.8154.58,LANBrowsing tmpfs via Local State,First load,8,8,8,0,0,2101024,0,No,Yes
+AlmaLinux 10.3,Google Chrome,159.0.8154.58,LANBrowsing tmpfs via Local State,After Chrome restart,8,0,8,0,0,2101024,0,No,Yes
+AlmaLinux 10.3,Google Chrome,159.0.8154.58,LANBrowsing tmpfs via Local State,After clearing temporary cache directory and restarting Chrome,8,0,8,0,0,2101024,0,No,Yes
+AlmaLinux 10.3,Google Chrome,159.0.8154.58,Chrome default,First load,8,8,8,0,0,2101024,0,No,Stock profile
+AlmaLinux 10.3,Google Chrome,159.0.8154.58,Chrome default,After Chrome restart,8,0,8,0,0,2101024,0,No,Stock profile
+secureblue 45.20261212.0,Trivalent,159.0.8154.58-449237,Default /dev/null,First load,8,8,,,,,,,
+secureblue 45.20261212.0,Trivalent,159.0.8154.58-449237,Default /dev/null,Same process repeat,8,0,0,0,0,,,Yes,
+secureblue 45.20261212.0,Trivalent,159.0.8154.58-449237,Default /dev/null,After restart,8,8,0,0,0,,,Yes,
+secureblue 45.20261212.0,Trivalent,159.0.8154.58-449237,Plain tmpfs via launcher,First load,8,8,,,,,,,
+secureblue 45.20261212.0,Trivalent,159.0.8154.58-449237,Plain tmpfs via launcher,Same process repeat,8,0,0,0,0,,,Yes,
+secureblue 45.20261212.0,Trivalent,159.0.8154.58-449237,Plain tmpfs via launcher,After restart,8,8,0,0,0,,,Yes,
+secureblue 45.20261212.0,Trivalent,159.0.8154.58-449237,Plain tmpfs via launcher,After clearing temporary cache directory and restarting,8,8,0,0,0,,,Yes,
+secureblue 45.20261212.0,Trivalent,159.0.8154.58-449237,Labelled tmpfs via launcher,First load,8,8,,,,,,,
+secureblue 45.20261212.0,Trivalent,159.0.8154.58-449237,Labelled tmpfs via launcher,Same process repeat,8,0,0,8,0,,,No,
+secureblue 45.20261212.0,Trivalent,159.0.8154.58-449237,Labelled tmpfs via launcher,After restart,8,0,0,8,0,,,No,
+secureblue 45.20261212.0,Trivalent,159.0.8154.58-449237,Labelled tmpfs via launcher,After clearing temporary cache directory and restarting,8,8,0,8,0,,,No,
+secureblue 45.20261212.0,Trivalent,159.0.8154.58-449237,Isolated tmpfs via managed DiskCacheDir,First load,8,8,,,,,,,
+secureblue 45.20261212.0,Trivalent,159.0.8154.58-449237,Isolated tmpfs via managed DiskCacheDir,Same process repeat,8,0,0,8,0,,,No,
+secureblue 45.20261212.0,Trivalent,159.0.8154.58-449237,Isolated tmpfs via managed DiskCacheDir,After restart,8,0,0,8,0,,,No,
+secureblue 45.20261212.0,Trivalent,159.0.8154.58-449237,Isolated tmpfs via managed DiskCacheDir,After clearing temporary cache directory and restarting,8,8,0,8,0,,,No,

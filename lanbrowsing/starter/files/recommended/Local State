@@ -1,0 +1,17 @@
+{
+  "omnibox_everywhere": {
+    "enabled": true,
+    "hotkey_enabled": true
+  },
+  "optimization_guide": {
+    "on_device_foundational_model_user_settings": false
+  },
+  "performance_tuning": {
+    "discard_ring_treatment": {
+      "enabled": false
+    },
+    "intervention_notification": {
+      "enabled": false
+    }
+  }
+}

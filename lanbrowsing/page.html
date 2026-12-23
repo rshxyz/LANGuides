@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en" data-browser-report data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark light">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LANBrowsing · v3</title>
+<meta name="description" content="Compare Chrome on Linux with LANBrowsing, Trivalent, Brave Origin and Helium. Review the managed policies and profile settings before installing.">
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="lanbrowsing/style.css">
+<link rel="stylesheet" href="menu.css">
+</head>
+<body>
+<header id="compare">
+{{ site_menu }}
+<div class="wrap"><div class="between">
+<a class="guide-title" href="#compare">LANBrowsing</a>
+<button id="export" class="primary" aria-label="Export CSV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export CSV</button></div>
+<nav class="report-menu" aria-label="LANBrowsing">
+  <div class="navRow" role="group" aria-label="Settings">
+    <span aria-hidden="true">Settings</span>
+    <button data-view="compare">LANBrowsing</button>
+  </div>
+  <div class="navRow" role="group" aria-label="Setup">
+    <span aria-hidden="true">Setup</span>
+    <button data-view="install" aria-controls="installPanel">Install</button>
+    <button data-view="review">User review</button>
+  </div>
+  <div class="navRow" role="group" aria-label="Recommended">
+    <span aria-hidden="true">Recommended</span>
+    <button data-view="managed">Managed profile</button>
+    <button data-view="initial">Initial preferences</button>
+    <button data-view="local" aria-controls="statePanel">Local State</button>
+  </div>
+  <div class="navRow" role="group" aria-label="Audit">
+    <span aria-hidden="true">Audit</span>
+    <button data-view="sites" aria-controls="siteAudit">Site settings audit</button>
+    <button data-view="configuration-audit" aria-controls="configAudit">Configuration audit</button>
+  </div>
+  <div class="navRow" role="group" aria-label="Compare">
+    <span aria-hidden="true">Compare</span>
+    <button data-view="all-settings">All settings</button>
+  </div>
+</nav></div></header>
+<main class="wrap">
+<div id="hero" class="between"><div><h1 id="heading"></h1><p id="intro"></p></div>
+
+<a href="#comparison" id="jumpToTable" hidden>Jump to table ↓</a>
+<fieldset id="mixControls" hidden aria-describedby="mixLabel"><legend>LANBrowsing configuration</legend>
+<label><input type="checkbox" checked value="managed">Managed profile</label>
+<label><input type="checkbox" checked value="helper">Python helper</label>
+<span id="mixLabel" class="mixSummary" aria-live="polite"></span></fieldset></div>
+<section id="installPanel" aria-labelledby="heading" hidden>
+ <div class="card installFiles">
+  <article>
+   <div>
+    <h2>Managed profile</h2>
+    <code>chrome-159-managed.json</code>
+    <p>Replace or remove the <code>.example</code> site exceptions before installing. DuckDuckGo is a real exception for the search provider.</p>
+    <p>Applies <a href="#managed" id="policyTotal">the managed policies</a> across Chrome profiles. <strong>Safe Browsing is off.</strong> Chrome skips its phishing and malware warnings. <a href="#review">Review settings and exceptions</a> before installing.</p>
+   </div>
+   <div class="installActions">
+    <button type="button" aria-haspopup="dialog" data-preview="managed">View JSON</button>
+    <button type="button" class="primary" data-get="managed">Download JSON</button>
+   </div>
+  </article>
+  <article>
+   <div>
+    <h2>Python helper</h2>
+    <code>apply-profile.py</code>
+    <p>Targets <a href="#initial" id="profileTotal">profile preferences</a> in the selected profile and <a href="#local" id="sharedTotal">shared settings</a> in Local State. Run it once per profile. These values stay editable.</p>
+   </div>
+   <div class="installActions">
+    <button type="button" aria-haspopup="dialog" data-preview="helper">View Python helper</button>
+    <button type="button" class="primary" data-get="helper">Download Python helper</button>
+   </div>
+  </article>
+ </div>
+ <div class="installWhy">
+  <p><b>DuckDuckGo search and New Tab</b> are editable in each profile. The helper sets both. Opening a new tab can contact DuckDuckGo. If the preview skips <code>default_search_provider_data</code>, follow the missing-section steps below. The managed profile keeps the DuckDuckGo site-data exception. <a href="#review">Review this choice</a></p>
+  <h2>Why use the helper?</h2>
+  <p>Chrome reads <a href="#initial"><code>initial_preferences</code></a> when it creates the first profile in a new data directory. It skips that file for profiles added later. <a href="#local">Local State</a> is shared by every profile in the directory. Replacing it could erase unrelated browser data.</p>
+  <p>Before writing, the helper backs up <code>Preferences</code> and <code>Local State</code> in your working directory. It lists and skips settings with missing parent sections, then applies the rest.</p>
+ </div>
+ <details class="card installSteps">
+  <summary>Install, preview and verify</summary>
+  <div>
+   <p>Save both downloads in a private, writable folder. Run the commands there. Back up any existing policy file first. Check other policy files for duplicate keys.</p>
+   <pre>sudo install -D -m 0644 -o root -g root chrome-159-managed.json /etc/opt/chrome/policies/managed/chrome-159-managed.json</pre>
+   <p>Restart Chrome and check <code>chrome://policy</code>. Remove any old LANBrowsing <code>DefaultSearchProvider*</code> policies that would override the helper. Create the target profile if needed, then close Chrome with <b>Menu → Exit</b>.</p>
+   <p>Run the helper as the profile owner with Python 3.9 or later, without sudo. Replace <code>Default</code> with the folder name shown by the first command.</p>
+   <pre>python3 apply-profile.py --list
+python3 apply-profile.py --profile "Default"</pre>
+   <p>If the preview skips the search provider or another setting you want, preview all missing sections before creating them.</p>
+   <pre>python3 apply-profile.py --profile "Default" --create-missing-parents</pre>
+   <p>To save changes, repeat the preview command you chose with <code>--apply</code>. For example, to include all the missing sections you reviewed, run</p>
+   <pre>python3 apply-profile.py --profile "Default" --create-missing-parents --apply</pre>
+   <p>Omit <code>--create-missing-parents</code> to skip missing sections. Use <code>--profile-only</code> to leave shared settings unchanged. Reopen Chrome and check <code>chrome://settings/search</code>. If you see two DuckDuckGo entries after a policy change, confirm the editable one is selected. A new tab can show Chrome’s local fallback offline.</p>
+  </div>
+ </details>
+</section>
+<section id="configAudit" aria-labelledby="heading" hidden>
+<div class="card filterBar">
+ <div class="filterOptions">
+  <div class="comparePicker"><label for="auditAgainst">Compare</label><select id="auditAgainst" aria-label="Browser to compare with Trivalent"></select><span>with <b>Trivalent</b></span></div>
+  <div class="mode">
+   <div id="auditRelations" role="group" aria-label="Comparison results"></div>
+   <button type="button" id="auditGaps" aria-controls="auditMatrix" aria-pressed="false" title="Chrome and Trivalent have different defaults and LANBrowsing leaves the setting unconfigured.">Absent in LANBrowsing <b id="auditGapCount"></b></button>
+  </div>
+ </div>
+ <div class="filterRow" id="auditFilters">
+  <div class="searchbox"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="auditFind" aria-label="Search configuration" placeholder="Search settings, policies or paths"></div>
+  <select id="auditScope" aria-label="Scope"><option value="all">All scopes</option><option value="profile">Profile preferences</option><option value="local">Local State</option></select>
+  <select id="auditCoverage" aria-label="Configuration coverage"></select>
+  <button type="button" id="auditReset">Reset filters</button>
+ </div>
+</div>
+ <div class="between resultsBar" id="auditStatus">
+  <span id="auditTotal" role="status"></span>
+  <div class="pager" id="auditPaging">
+   <button id="auditBack" type="button">‹ Previous</button><span id="auditPage"></span><button id="auditNext" type="button">Next ›</button>
+  </div>
+ </div>
+ <div id="auditScroll" tabindex="0" role="region" aria-label="Configuration audit results" class="card">
+  <table id="auditMatrix">
+   <thead><tr>
+    <th scope="col">Setting<span>Path and scope</span></th>
+    <th scope="col">Chrome</th>
+    <th scope="col">Trivalent<span>secureblue · reference</span></th>
+    <th scope="col">LANBrowsing<span id="auditMode"></span></th>
+    <th scope="col">Finding<span>Purpose or decision to consider</span></th>
+   </tr></thead>
+   <tbody></tbody>
+  </table>
+ </div>
+</section>
+<section id="statePanel" aria-labelledby="heading" hidden>
+ <div id="stateDownloads" class="between">
+  <div id="stateSummary"></div>
+  <button type="button" aria-haspopup="dialog" data-preview="local">View JSON</button>
+ </div>
+<div class="card filterBar">
+ <div class="filterOptions">
+  <div class="comparePicker"><label for="stateAgainst">Compare</label><select id="stateAgainst" aria-label="Browser to compare with Trivalent"></select><span>with <b>Trivalent</b></span></div>
+  <div class="mode" id="stateRelations" role="group" aria-label="Comparison results"></div>
+ </div>
+ <div class="filterRow" id="stateFilters">
+  <div class="searchbox"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="stateSearch" aria-label="Search Local State" placeholder="Search settings, policies or paths"></div>
+  <button type="button" id="stateReset">Reset filters</button>
+ </div>
+</div>
+ <div class="between resultsBar" id="stateCaption"><span id="stateCount" role="status"></span><a href="#configuration-audit/local">Audit Local State ›</a></div>
+ <div id="stateBox" tabindex="0" role="region" aria-label="Browser-wide settings comparison" class="card">
+  <table id="stateMatrix"><thead></thead><tbody></tbody></table>
+ </div>
+</section>
+<section id="siteAudit" aria-labelledby="heading" hidden>
+<div class="card filterBar">
+ <div class="filterOptions">
+  <div class="comparePicker"><label for="siteAgainst">Compare</label><select id="siteAgainst" aria-label="Browser to compare with Trivalent"></select><span>with <b>Trivalent</b></span></div>
+  <div class="mode" id="siteRelations" role="group" aria-label="Comparison results"></div>
+ </div>
+ <div class="filterRow" id="siteFilters">
+  <div class="searchbox"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="siteSearch" aria-label="Search site settings" placeholder="Search site settings, policies or URLs"></div>
+  <select id="siteGroup" aria-label="Site settings section"></select>
+  <div class="mode"><button type="button" id="siteMissing" aria-controls="siteMatrix" aria-describedby="siteHint" aria-pressed="false">Missing <b id="missingCount"></b></button></div>
+  <button type="button" id="siteReset">Reset filters</button>
+ </div>
+</div>
+<div id="siteHint" class="resultsBar between" role="status"></div>
+ <div id="siteBox" class="card" tabindex="0" role="region" aria-label="Chrome site settings audit">
+  <table id="siteMatrix"><thead><tr><th scope="col">Chrome site setting<span>Settings address</span></th><th scope="col">Chrome</th><th scope="col">Trivalent<span>secureblue · reference</span></th><th scope="col">LANBrowsing<span id="siteMode"></span></th><th scope="col">Policy or preference<span>Related key</span></th><th scope="col">Finding<span>Effect or decision</span></th></tr></thead><tbody></tbody></table>
+ </div>
+ <div id="siteCopyStatus" role="status"></div>
+</section>
+<section id="tables" hidden>
+<section id="about" aria-labelledby="aboutTitle" hidden>
+<div class="between"><h2 id="aboutTitle">About LANBrowsing</h2><span class="small">LANBrowsing v3 · Google Chrome on Linux · 14 December 2026</span></div>
+<div class="card reference">
+<div class="explain">
+<h3 id="files-to-keep"><a href="#files-to-keep">Which files should I keep?</a></h3>
+<p>Open <a href="#install">Install</a> to download <code>chrome-159-managed.json</code> and <code>apply-profile.py</code>.<br>The helper updates two files that Chrome creates.</p>
+<p>For a fresh data directory, the optional templates are <code>/opt/google/chrome/initial_preferences</code> and <code>~/.config/google-chrome/Local State</code>. Never replace an existing Local State file.</p>
+<dl class="aboutFiles">
+<div><dt><a href="#managed">Managed profile</a></dt><dd>117 policy entries for all profiles.</dd><dd><code>/etc/opt/chrome/policies/managed/<wbr>chrome-159-managed.json</code></dd></div>
+<div><dt><a href="#initial">Python helper · Preferences</a></dt><dd>27 editable settings in the selected profile.</dd><dd><code>~/.config/google-chrome/<wbr>&lt;profile&gt;/<wbr>Preferences</code></dd></div>
+<div><dt><a href="#local">Python helper · Local State</a></dt><dd>5 shared settings for this data directory.</dd><dd><code>~/.config/google-chrome/<wbr>Local State</code></dd></div>
+</dl>
+<p><a href="lanbrowsing/Browser-starter-files.zip" download>Download starter files (ZIP)</a></p>
+</div>
+<div class="explain">
+<h3 id="adding-a-profile"><a href="#adding-a-profile">What happens when I add a profile?</a></h3>
+<p>New profiles inherit machine policies and share Local State. Chrome skips the initial preferences template when adding a profile to an existing directory. Use the <a href="#install">Python helper</a> with <code>--profile-only</code> if the shared values are already set.</p>
+</div>
+<div class="explain">
+<h3 id="versions-tested"><a href="#versions-tested">Versions tested</a></h3>
+<dl class="aboutVersions">
+<div><dt>Chrome without LANBrowsing</dt><dd>159.0.8154.58</dd></div>
+<div><dt>Chrome with LANBrowsing</dt><dd>159.0.8154.58</dd></div>
+<div><dt>Trivalent on secureblue</dt><dd>159.0.8154.58-449237</dd></div>
+<div><dt>Brave Origin</dt><dd>1.101.63</dd></div>
+<div><dt>Helium</dt><dd>0.23.1.1</dd></div>
+</dl>
+<p>The <a href="#patches">patch audit</a> matches the tested Trivalent RPM. All 123 patch hashes were checked against <a target="_blank" rel="noreferrer" href="https://github.com/secureblue/Trivalent/tree/3e4f72881417323d8f839ae96fd293d8fa8652a1">the x86_64 release</a>. Vanadium source is <code>159.0.8154.58.0</code>.</p>
+</div>
+<div class="explain">
+<h3 id="comparing-browsers"><a href="#comparing-browsers">How to compare browsers</a></h3>
+<p data-helper-note></p>
+<p><b>Python helper · Preferences</b> applies to the selected profile. <b>Python helper · Local State</b> applies to every profile in the same Chrome data directory.</p>
+<p><a href="#comparison">Browser comparison</a> shows the settings in this setup. <a href="#all-settings">All settings</a> covers everything measured. <b>Same</b> and <b>Different</b> compare values with Trivalent. The detail for each setting explains what was compared. Saved fields can differ from browser behavior.</p>
+<p>Select the managed profile, the Python helper or both. Clear both checkboxes for Chrome defaults. Source filters follow LANBrowsing. One policy can affect several rows. CSV exports follow the table. Setup files stay unchanged. In <a href="#review">User review</a>, select <b>View JSON</b> for a rule and its exceptions.</p>
+<p><b>DuckDuckGo search and New Tab</b> · The Python helper sets the provider for the selected profile. Chrome lets users change it. The managed site-data exception allows DuckDuckGo to remember choices. <a href="#review">User review</a> shows the profile entry.</p>
+</div>
+<div class="explain">
+<h3 id="trivalent-defaults"><a href="#trivalent-defaults">How Trivalent sets its defaults</a></h3>
+<p>Trivalent inherits Chromium defaults and changes selected ones with patches before compilation. Some patches come from Vanadium. The tested build shipped without a template. It read our test file at <code>/etc/trivalent/initial_preferences</code>.</p>
+<p>Of the <a href="#initial">27 profile settings</a>, 12 match Trivalent and 14 differ. Its active search provider could not be verified. Matching values can behave differently.</p>
+</div>
+<div class="explain">
+<h3 id="verification-and-limits"><a href="#verification-and-limits">Verification and limits</a></h3>
+<p>Chrome 159 launched with all 117 policies. We left out <code>RemoteDebuggingAllowed</code> during inspection so we could read the other 116. Eight were marked deprecated.</p>
+<p>Across eight combinations of policy and templates, Chrome kept all 27 profile and 5 shared values after restart when supplied. We also verified DuckDuckGo in existing test profiles.</p>
+<p>Trivalent enabled origin-keyed processes by default. “No override” means the policy was unset. See the <a href="#cache-test">HTTP cache results</a> for both browsers.</p>
+<p>The offline checks cover the listed builds. They exclude live sites, hardware, updates and sandbox strength. See <code>Verification.md</code> in the ZIP.</p>
+</div>
+</div>
+</section>
+<div class="between" id="comparison" tabindex="-1" hidden>
+ <div>
+  <h2>Browser comparison</h2>
+  <p>Compare LANBrowsing with Chrome, Trivalent, Brave Origin and Helium.</p>
+ </div>
+</div>
+<div id="switcher" class="between" hidden>
+ <div class="row" id="fileTools" hidden><button aria-haspopup="dialog" data-preview="local">View Local State template</button></div>
+ <details id="inputHelp"><summary>Where do these values come from?</summary>
+ <p id="mixLegend"></p><p data-helper-note></p>
+ <p><b>Managed profile</b> enforces Chrome policy. The <b>Python helper</b> targets the selected profile’s Preferences and the Local State file shared by all profiles. A policy can override a saved preference.</p>
+ <p><b>Configured</b> includes separate managed overrides. <b>Unconfigured</b> includes default and generated entries without a mapped input. <b>Absent from selected run</b> means that run has no entry for the path. <b>Browser-generated</b> narrows unconfigured entries to values saved by the browser in that clean run.</p>
+ <p><b>Worth reviewing</b> shows a short list of optional decisions on registered paths. <b>Absent in LANBrowsing</b> shows unconfigured paths where Chrome and Trivalent have different defaults. Both filters use the selected inputs.</p>
+ <p><b>Saved profile</b> and <b>Browser-written</b> describe the source of a value. <b>Saved</b> means there is a corresponding field on disk. <b>Withheld</b> hides variable, identifying or unverified data. Select a path for details.</p>
+ <p>Both checkboxes also apply to LANBrowsing, User review and both audits. Downloads keep the complete setup. <a href="#initial">Initial preferences</a> · <a href="#about">Test details</a></p>
+ </details>
+</div>
+<div class="card filterBar" id="toolbar">
+ <div class="filterOptions" id="rel">
+  <div class="between" id="comparisonLine">
+   <div class="comparePicker"><label for="target">Compare</label><select id="target" aria-label="Browser to compare with Trivalent"><option value="5">LANBrowsing</option><option value="0">Chrome</option><option value="3">Brave Origin</option><option value="4">Helium</option></select><span>with <b>Trivalent</b></span></div>
+   <div class="row" id="catalogTools" hidden>
+    <select id="catalogView" aria-label="What to compare">
+    <option value="all">All measured settings</option><option value="reg">Profile settings</option><option value="browserReg">Browser-wide settings</option>
+    <option value="disk">Preferences on disk</option><option value="browserDisk">Local State on disk</option><option value="created">Files created</option></select>
+    <div id="bravePathStatus">
+     <button type="button" id="bravePaths" aria-controls="matrix" aria-describedby="modehelp" hidden>Show Brave paths</button>
+     <p id="modehelp" role="status"></p>
+    </div>
+   </div>
+  </div>
+  <div class="mode" id="pills" role="group" aria-label="Comparison results"></div>
+ </div>
+ <div class="filterRow" id="tools">
+  <div class="searchbox"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" aria-label="Search settings" placeholder="Search settings, policies or paths"></div>
+  <select id="source" aria-label="Source or coverage"></select>
+  <select id="group" aria-label="Category or preference prefix"></select>
+  <button type="button" id="reset">Reset filters</button>
+ </div>
+</div>
+<div id="under" class="between resultsBar"><div id="count" aria-live="polite"></div><div id="reviewColumns" class="mode" role="group" aria-label="Browser columns" hidden>
+ <button type="button" data-browser="3" aria-controls="matrix">Hide Brave Origin</button>
+ <button type="button" data-browser="4" aria-controls="matrix">Hide Helium</button>
+</div><div class="pager" id="pager"><button id="prev">‹ Previous</button><span id="page"></span><button id="next">Next ›</button></div></div>
+<div id="grid" class="card" tabindex="0" role="region" aria-label="Browser comparison results"><table id="matrix"><thead></thead><tbody></tbody></table></div>
+<div id="technical" hidden>
+<section id="cache-test" aria-labelledby="cacheTitle" tabindex="-1">
+<h2 id="cacheTitle">HTTP cache issue with /dev/null</h2>
+<p class="sectionIntro">Trivalent 159 logged cache errors with its default <code>/dev/null</code> path. It reused all eight test scripts in the same session but fetched them again after restart. Chrome 159 behaved the same way after restart when configured to use <code>/dev/null</code>. LANBrowsing keeps Chrome’s default disk cache.</p>
+<div class="card cacheReport">
+<table class="cacheResults" aria-label="HTTP cache results after browser restart">
+<thead><tr><th scope="col">Cache setup</th><th scope="col">Trivalent on secureblue</th><th scope="col">Chrome on AlmaLinux</th></tr></thead>
+<tbody>
+<tr><th scope="row">Browser default</th><td>Fetched all eight scripts again with <code>/dev/null</code>.</td><td>Reused all eight scripts from disk with and without LANBrowsing.</td></tr>
+<tr><th scope="row"><code>/dev/null</code></th><td>Logged cache errors. The test could not confirm a working memory-only cache.</td><td>Logged cache errors and fetched all eight scripts again.</td></tr>
+<tr><th scope="row">tmpfs via launch option</th><td>Reused all eight scripts with Trivalent’s SELinux label. A folder without that label produced cache errors.</td><td>Not tested.</td></tr>
+<tr><th scope="row">tmpfs via Local State</th><td>Not tested.</td><td>Still used the disk cache. Clearing the temporary folder had no effect.</td></tr>
+<tr><th scope="row">tmpfs via managed <code>DiskCacheDir</code></th><td colspan="2">Both browsers reused all eight scripts from tmpfs. After we cleared the folder, each browser fetched all eight again.</td></tr>
+</tbody></table>
+<div class="cacheExample">
+<h3>Try a private tmpfs folder in Trivalent</h3>
+<p>Start Trivalent normally once, then quit it completely. Run this as your desktop user. <a href="https://man7.org/linux/man-pages/man1/chcon.1.html" target="_blank" rel="noopener noreferrer">chcon</a> reads the SELinux label from Trivalent’s existing cache and applies it only to the new folder. Leave <code>~/.cache</code> and its permissions unchanged.</p>
+<pre>[ -n "$XDG_RUNTIME_DIR" ] &amp;&amp;
+[ "$(findmnt -no FSTYPE -T "$XDG_RUNTIME_DIR")" = tmpfs ] &amp;&amp;
+cache=$(mktemp -d "$XDG_RUNTIME_DIR/lanbrowsing-trivalent.XXXXXXXX") &amp;&amp;
+chcon --reference="$HOME/.cache/trivalent_cache" "$cache" &amp;&amp;
+trivalent --disk-cache-dir="$cache"</pre>
+<p class="small">Each run creates a new folder. To test reuse after a restart, quit Trivalent and rerun only the last line in the same terminal. Launch normally to return to the default.</p>
+</div>
+<div class="cacheExample">
+<h3 id="chrome-cache">Try a private tmpfs folder in Chrome</h3>
+<p>Quit Chrome completely, then run this as your desktop user. This example uses a launch option for one session. You do not need to edit managed policy, Local State or <code>~/.cache</code>.</p>
+<pre>[ -n "$XDG_RUNTIME_DIR" ] &amp;&amp;
+[ "$(findmnt -no FSTYPE -T "$XDG_RUNTIME_DIR")" = tmpfs ] &amp;&amp;
+cache=$(mktemp -d "$XDG_RUNTIME_DIR/lanbrowsing-chrome.XXXXXXXX") &amp;&amp;
+google-chrome-stable --disk-cache-dir="$cache"</pre>
+<p class="small">Launch Chrome normally to return to its disk cache. To reuse the same temporary folder instead, quit Chrome and rerun only the last line in the same terminal.</p>
+</div>
+</div>
+<div class="between cacheNotes">
+<p class="small">Both examples check for <a href="https://docs.kernel.org/filesystems/tmpfs.html" target="_blank" rel="noopener noreferrer">tmpfs</a> and use <a href="https://man7.org/linux/man-pages/man1/mktemp.1.html" target="_blank" rel="noopener noreferrer">mktemp</a> to create a private folder. These folders use memory, may use swap and normally disappear when the desktop session ends. Other browser data can still reach disk.</p>
+<button type="button" class="primary" id="cacheExport">Download cache results CSV</button>
+</div>
+</section>
+
+<section id="patches" aria-labelledby="patchTitle" tabindex="-1">
+<h2 id="patchTitle">Trivalent and Vanadium Patch Audit</h2>
+<p class="sectionIntro">See which Trivalent and Vanadium changes Chrome can reproduce with the managed profile and the Python helper’s profile preferences. This audit covers all recommended policies and profile preferences. The five shared Local State settings and the checkboxes above are outside its scope.</p>
+<div class="between patchBar"><div class="mode" role="group" aria-label="Trivalent and Vanadium Patch Audit views">
+<button data-pa="ledger">Patch comparison</button><button data-pa="prefs">Extra preferences <b>12</b></button><button data-pa="pols">Policy tests <b>21</b></button><button data-pa="methods">Findings &amp; method</button></div>
+<button type="button" class="primary" id="patchExport">Export patch CSV</button></div>
+<section id="pLedger">
+<div class="card filterBar">
+ <div class="filterOptions">
+  <div class="mode" id="pCounts" role="group" aria-label="Chrome coverage"></div>
+ </div>
+ <div class="filterRow">
+  <div class="searchbox"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="pFind" aria-label="Search patches" placeholder="Search patches, controls or topics"></div>
+  <select id="pProject" aria-label="Patch set"><option value="desktop">Trivalent build · 123</option><option value="Trivalent">Trivalent’s own · 75</option><option value="Imported">Imported from Vanadium · 48</option><option value="upstream">Vanadium release · 318</option><option value="unique">Distinct files across both · 395</option><option value="all">All source entries · 441</option></select>
+  <select id="pScope" aria-label="Focus"><option value="">All topics</option><option value="focus">Selected security differences</option><option value="linked">Related Chrome control</option><option value="both">Shared or adapted</option></select>
+  <button type="button" id="pReset">Reset filters</button>
+ </div>
+</div>
+<div id="pCaption" class="between resultsBar"><span id="pN" aria-live="polite"></span><span id="pMeaning"></span></div>
+<div class="card" id="pScroll" tabindex="0" role="region" aria-label="Patch comparison"><table id="pResult"><thead><tr>
+<th scope="col">Change<span>Select for source evidence</span></th><th scope="col">Origin<span>Project and ID</span></th><th scope="col">Chrome coverage<span>117 policies + 27 preferences</span></th><th scope="col">Chrome controls<span>Closest available options</span></th><th scope="col">What the patch changes<span>Limits and tradeoffs</span></th>
+</tr></thead><tbody></tbody></table></div>
+</section>
+<section id="pMeasured" hidden><p class="notice" id="pMeasuredText"></p><div class="card pWide" tabindex="0"><table id="pMatrix"><thead></thead><tbody></tbody></table></div></section>
+<div id="pAbout" hidden>
+<article class="wide card"><h3>What the managed profile and Python helper cover</h3>
+<p>The audit maps patch behavior to the managed policies and editable defaults. A matching setting only covers the behavior described in its row.</p>
+<div class="flow"><div><b>Managed settings</b><p>Translation, Labs and the desktop sharing menu are off.</p></div><div><b>Deliberate differences</b><p>LANBrowsing keeps the network service sandbox on, Do Not Track off and Secure DNS off.</p></div></div>
+<button class="link" data-pgo="focus">See selected security differences ›</button></article>
+<article class="card"><h3>What settings cannot recreate</h3>
+<ul><li>Changing the compiler, the memory allocator’s check scope, or the OS sandbox requires changes to the browser or the platform.</li><li>Site isolation and origin-keyed processes do not select Trivalent’s per-document frame grouping parameter.</li><li>Blocking JIT on sites cannot reproduce the fork’s dynamic-code restrictions or add a WebAssembly interpreter.</li><li>Extension install rules and blocked hosts cannot recreate strict internal extension verification.</li><li>Opening PDFs externally changes the viewer. Trivalent can alter scripting inside the built-in viewer.</li></ul>
+<p>Some patches activate features that may already be active in Google Chrome. Build changes such as control-flow integrity should be assessed with build and runtime evidence. The source alone cannot establish a protection gap.</p></article>
+<article class="card"><h3>What actually ran</h3>
+<p>Temporary profiles used the signed Google Chrome 159.0.8154.58 RPM in network-isolated Linux sessions. The policy template archive was 159.0.8154.59. The browser’s own policy page determined acceptance on Linux. Headless tests used an outer OS sandbox and disabled the internal sandbox inside that isolated environment. They cannot evaluate sandbox strength.</p>
+<p>All 12 extra preference trials persisted after restart. Of 21 policy trials, LANBrowsing uses seven values as tested and two with different values. The remaining 12 are outside the managed profile.</p>
+<p>A local HTTP server saw <code>DNT: 1</code> in the separate On trial and in Trivalent. Chrome with the policy alone sent no DNT header. Sites may ignore the request. In this headless test the WebAssembly global was absent under our policy and in Trivalent, and present in Chrome. That observation concerns a single local page.</p></article>
+<article class="card"><h3>How to read the counts</h3>
+<p>Each patch gets one primary category. A direct match means the main setting can be expressed, even when user override rules differ. Partial means additional logic or a different control remains. Code or build means no direct equivalent was found in the two files. Android and Other work cover platform-specific or non-comparable changes. Keep different flags an intentional mismatch.</p>
+<p>The Trivalent tree contains 75 native patches and 48 imports. Of those, 46 have identical SHA-256 digests to their Vanadium counterparts. Two are adaptations. Vanadium has 313 main patches and five subproject patches. The distinct view collapses only exact byte matches. It keeps both adaptations.</p>
+<p>This is a static source and configuration audit with targeted live checks. The inventory does not cover every file outside the patch sets, every possible Chromium flag, or Android runtime behavior. The files tested came from the same Chrome version as the rest of the report.</p></article>
+<article class="card"><h3>Sources and build settings</h3><p>The audit covers all 123 patch files from the tested Trivalent release <a target="_blank" rel="noreferrer" href="https://github.com/secureblue/Trivalent/tree/3e4f72881417323d8f839ae96fd293d8fa8652a1">159.0.8154.58-449237-x86_64</a>. Its <a target="_blank" rel="noreferrer" href="https://github.com/secureblue/Trivalent/blob/3e4f72881417323d8f839ae96fd293d8fa8652a1/build/trivalent.spec#L432-L457">RPM build settings</a> include compiler control-flow integrity and V8 interpreter support. These settings sit outside the 123 patch files.</p>
+<p>The matching <a target="_blank" rel="noreferrer" href="https://github.com/GrapheneOS/Vanadium/tree/f776abbd70ba23ec3f1b4943254455f288e70e02">Vanadium release 159.0.8154.58.0</a> targets Android and WebView. Its <a target="_blank" rel="noreferrer" href="https://github.com/GrapheneOS/Vanadium/blob/f776abbd70ba23ec3f1b4943254455f288e70e02/args.gn">build arguments</a> and Android memory-tagging work are platform or compiler choices.</p>
+<p><a target="_blank" rel="noreferrer" href="https://chromeenterprise.google/policies/">Chrome policy reference</a> · <a target="_blank" rel="noreferrer" href="https://www.chromium.org/administrators/configuring-other-preferences/">Chromium preference semantics</a> · <a target="_blank" rel="noreferrer" href="https://support.google.com/chrome/answer/2790761?hl=en">Do Not Track</a></p></article></div>
+<p class="small">Chrome 159 on Linux · 14 December 2026 · Trivalent 159.0.8154.58-449237 and Vanadium 159.0.8154.58.0 · 46 identical patches</p>
+</section>
+</div>
+</section>
+<section id="choicesView" hidden>
+<div id="recBar" class="between"><div id="recSummary"></div><div id="recButtons" class="row"></div></div>
+<div id="choiceTable">
+<div class="card filterBar">
+ <div class="filterOptions">
+  <div class="comparePicker"><label for="rAgainst">Compare</label><select id="rAgainst" aria-label="Browser to compare with Trivalent"></select><span>with <b>Trivalent</b></span></div>
+  <div class="mode" id="rRelations" role="group" aria-label="Comparison results"></div>
+ </div>
+ <div class="filterRow">
+  <div class="searchbox"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="rSearch" aria-label="Search recommendations" placeholder="Search settings, keys or reasons"></div>
+  <select id="rShow" aria-label="Recommendation coverage"></select>
+  <button type="button" id="rClear">Reset filters</button>
+ </div>
+</div>
+<div id="rText" class="between resultsBar"><span id="rCount" aria-live="polite"></span><span id="rExplain"></span></div>
+<div class="card" id="rBox" tabindex="0" role="region" aria-label="Comparison results"><table id="rMatrix"><thead></thead><tbody></tbody></table></div>
+</div>
+</section>
+<footer><span id="foot"></span></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="between"><h2 id="modalTitle">Details</h2><button id="close">Close ×</button></div><div id="detail"></div></dialog>
+<script src="lanbrowsing/data.js"></script>
+<script src="lanbrowsing/app.js"></script>
+</body>
+</html>

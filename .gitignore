@@ -1,0 +1,22 @@
+# Local builds and test environments
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.DS_Store
+
+# Local credentials, browser profiles and helper backups
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.log
+*.bak
+*.pcap
+*.pcapng
+Preferences
+Secure Preferences
+/Local State
+LANBrowsing-backup-*/

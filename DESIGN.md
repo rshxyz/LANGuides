@@ -1,4 +1,8 @@
-# LANBlue page design
+# LANGuides page design
+
+LANGuides opens on the landing page. Keep the same three links and theme controls in the top bar on every page. Highlight the active guide and place its navigation below the bar. On the landing page, give each guide a short description and a direct link.
+
+## LANBlue
 
 Readers should be able to find a task, see the available methods and return to where they started. Keep the page useful on a phone, in a desktop browser and as a local file.
 
@@ -6,7 +10,8 @@ Readers should be able to find a task, see the available methods and return to w
 
 | Page element | Purpose |
 | --- | --- |
-| Header | LANBlue, Post-install, FAQ, Articles, QoL and the appearance controls. |
+| Top bar | Return to LANGuides, switch guides or choose a theme. |
+| Guide navigation | Open LANBlue, FAQ, Articles or QoL. Include the secureblue reference to add Post-install. |
 | Return link | Go back to the parent page without scrolling. |
 | Page title | Use one title per topic. Show the version switch when an original exists. |
 | Opening | Give the useful defaults or the shortest route to the task. |
@@ -27,7 +32,7 @@ Readers should be able to find a task, see the available methods and return to w
 
 Keep a single reading column, system fonts, compact spacing, and light, dark and system themes. Use the main navigation, search and section links. Leave out sidebars and repeated contents lists. Keep the walkthrough visible. An optional [For LLM use](EDITORIAL.md#optional-instructions-for-an-llm) section after the credits stays collapsed unless the reader opens it or follows its direct link.
 
-Give each topic one directory entry. Where LANBlue rewrites a topic, show the LANBlue version first and keep the reviewed secureblue original available offline. Reserve LANBlue labels for changes to the content.
+Show local guides and edited answers by default. Keep unchanged material available through **Include secureblue reference**. Apply the same choice to navigation, directories and search. Give each topic one directory entry. Where LANBlue rewrites a topic, show the LANBlue version first and keep the reviewed secureblue original available offline. Reserve LANBlue labels for changes to the content.
 
 ## Before a layout change is ready
 

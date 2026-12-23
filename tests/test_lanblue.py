@@ -122,6 +122,11 @@ class SourceChecks(unittest.TestCase):
                 checks.archive("secureblue.dev", "a"*40)
 
 
+def lanblue_pages():
+    return [p for p in build.OUT.rglob("*.html")
+            if p.parent != build.OUT or p.name == "lanblue.html"]
+
+
 class SiteTests(unittest.TestCase):
     def test_rebuild_matches_local_site(self):
         with tempfile.TemporaryDirectory() as td:
@@ -138,7 +143,7 @@ class SiteTests(unittest.TestCase):
                     self.assertNotIn(b"Maintenance notes", data)
                     self.assertNotIn(b"<!--", data)
             self.assertTrue((target / ".nojekyll").is_file())
-            home = (target / "index.html").read_text()
+            home = (target / "lanblue.html").read_text()
             for key in ("post-install", "faq", "articles", "qol"):
                 self.assertIn(f'href="{key}/', home)
             self.assertIn('href="qol/virtual-machines.html', home)
@@ -158,10 +163,10 @@ class SiteTests(unittest.TestCase):
             build.Links('<script src="extra.js"></script>')
 
     def test_reference_coverage_and_attribution(self):
-        home = (build.OUT / "index.html").read_text()
+        home = (build.OUT / "lanblue.html").read_text()
         pages = refs.references(build.ROOT / "reference/content")
         labels = json.loads((build.ROOT / "sources.json").read_text())
-        for page in build.OUT.rglob("*.html"):
+        for page in lanblue_pages():
             text = page.read_text()
             for value in (labels["system"], *labels["reviewed"].values()):
                 self.assertIn(value, text)
@@ -215,7 +220,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('class="priority">Recommended', post)
 
     def test_flatpak_has_one_entry_and_complete_original(self):
-        home = (build.OUT / "index.html").read_text()
+        home = (build.OUT / "lanblue.html").read_text()
         self.assertEqual(list((build.OUT / "articles").glob("flatpak*.html")),
                          [build.OUT / "articles/flatpak.html"])
         for section in ("post-install", "faq"):
@@ -244,7 +249,7 @@ class SiteTests(unittest.TestCase):
             build.catalog("<ul>" + duplicate * 2 + "</ul>", set())
 
     def test_section_links_only_on_main_sections_and_faq_questions(self):
-        for path in build.OUT.rglob("*.html"):
+        for path in lanblue_pages():
             html = path.read_text()
             root = "" if path.parent == build.OUT else "../"
             headings = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', html, re.S)
@@ -303,17 +308,30 @@ class SiteTests(unittest.TestCase):
         self.assertIn('href="../faq/index.html#standard-malloc"', allocator)
 
     def test_reference_sections_without_standalone_guides(self):
-        home = (build.OUT / "index.html").read_text()
+        home = (build.OUT / "lanblue.html").read_text()
         for section in ("faq", "post-install"):
             folder = build.OUT / section
             self.assertEqual(list(folder.glob("*.html")), [folder / "index.html"])
             preview = home.partition(f'<section id="{section}">')[2].partition('</ul>')[0]
-            self.assertEqual(preview.count('<li>'), 1)
             self.assertIn(f'<li><a href="{section}/index.html">', preview)
-            self.assertNotIn(refs.EDITION, preview)
+            edited = re.findall(r'<li><a href="[^"]+#([^"]+)">[^<]*<small class="edition">', preview)
+            self.assertEqual(edited, ["flatpak", "libvirt"] if section == "faq" else [])
+            self.assertEqual(preview.count('<li>'), len(edited) + 1)
         post = (build.OUT / "post-install/index.html").read_text()
         self.assertNotIn(refs.EDITION, post)
         self.assertNotIn('class="versions"', post)
+
+    def test_reference_scope_on_lanblue_pages(self):
+        for page in lanblue_pages():
+            html = page.read_text()
+            with self.subTest(page=page):
+                self.assertEqual(html.count('search.js"></script>'), 1)
+                self.assertRegex(html, r'href="(?:\.\./)?post-install/index.html" data-reference')
+                original = page.parent.name == "post-install" or (
+                    page.parent.name == "articles" and page.name not in ("index.html", "flatpak.html"))
+                self.assertEqual('class="reference-label"' in html, original)
+                self.assertEqual('id="include-reference"' in html, not original)
+                self.assertNotRegex(html, r'id="include-reference"[^>]*checked')
 
     def test_versions_of_tips_share_the_original_answer(self):
         page = (build.OUT / "faq/index.html").read_text()
@@ -374,7 +392,7 @@ As before.
             build.section_versions(html.replace("<p>Rewritten <strong>answer</strong>.</p>", ""))
 
     def test_branded_navigation_assets_and_fonts(self):
-        for page in build.OUT.rglob("*.html"):
+        for page in lanblue_pages():
             html = page.read_text()
             self.assertIn('property="og:site_name" content="LANBlue"', html)
             self.assertIn('id="site-menu"', html)
@@ -382,12 +400,12 @@ As before.
             self.assertIn("NOTICE.txt", html)
             self.assertNotIn("og:url", html)
             self.assertNotIn("{{", html)
-            menu = html.partition("<nav ")[2].partition("</nav>")[0]
+            menu = html.partition('<nav id="blue-menu"')[2].partition("</nav>")[0]
             self.assertEqual(re.findall(r'<a[^>]+>(?:<img [^>]+>)?([^<]+)</a>', menu),
                              ["LANBlue", "Post-install", "FAQ", "Articles", "QoL"])
             self.assertEqual(menu.count('aria-current="page"'), 1)
         stylesheet = (build.OUT / "assets/main.css").read_text()
-        self.assertIn("#site-menu", stylesheet)
+        self.assertIn("#site-menu", (build.OUT / "menu.css").read_text())
         self.assertIn("system-ui", stylesheet)
         self.assertNotIn("@font-face", stylesheet)
         self.assertNotIn("Roboto", stylesheet)
@@ -396,7 +414,7 @@ As before.
             self.assertTrue(filename.startswith("./"))
             self.assertTrue((build.OUT / "assets" / filename).is_file())
         manifest = json.loads((build.OUT / "assets/manifest.webmanifest").read_text())
-        self.assertEqual(manifest["name"], "LANBlue")
+        self.assertEqual(manifest["name"], "LANGuides")
         self.assertTrue((build.OUT / "assets" / manifest["icons"][0]["src"]).is_file())
 
     def test_label_edited_pages_and_sections_without_changing_anchors(self):
@@ -431,10 +449,10 @@ Unchanged.
             html = path.read_text()
             for obsolete in ('On this page', 'table-of-contents', 'class="layout"', 'class="tools"'):
                 self.assertNotIn(obsolete, html, path)
-            self.assertEqual(html.count("<nav "), 1, path)
+            self.assertEqual(html.count("<nav "), 2, path)
             section = path.parent.name
             if path.name == "index.html":
-                link = 'class="back" href="../index.html">← Back to Home'
+                link = 'class="back" href="../lanblue.html">← Back to LANBlue'
             else:
                 link = f'class="back" href="../{section}/index.html">← Back to {build.SECTIONS[section]}'
             self.assertIn(link, html.partition("<article>")[0], path)
@@ -442,7 +460,7 @@ Unchanged.
             self.assertIn('href="#top"', html)
 
     def test_qol_navigation_and_search(self):
-        home = (build.OUT / "index.html").read_text()
+        home = (build.OUT / "lanblue.html").read_text()
         self.assertIn('href="qol/index.html">QoL</a>', home)
         self.assertIn('href="qol/index.html">Quality of life</a>', home)
         index = (build.OUT / "qol/index.html").read_text()
@@ -458,7 +476,7 @@ Unchanged.
             link = f"qol/{slug}.html"
             self.assertEqual(directory.count(f'href="{slug}.html"'), 1)
             html = (build.OUT / link).read_text()
-            self.assertIn('href="../qol/index.html">QoL</a>', html)
+            self.assertIn('href="../qol/index.html" aria-current="page">QoL</a>', html)
             questions = re.findall(r'<h2 id="(?!recommended-)([^"]+)"', html)
             self.assertTrue(questions)
             self.assertEqual(re.findall(rf'href="{re.escape(link)}#([^"]+)"', home), questions)
@@ -541,7 +559,7 @@ Unchanged.
 
     def test_ssh_is_current_and_searchable(self):
         html = (build.OUT / "qol/ssh.html").read_text()
-        home = (build.OUT / "index.html").read_text()
+        home = (build.OUT / "lanblue.html").read_text()
         self.assertEqual(html.count('<h1 '), 1)
         self.assertNotIn('class="versions"', html)
         self.assertNotIn('sshd_config.d/', html)
@@ -558,7 +576,7 @@ Unchanged.
         self.assertIn('href="#allow-ssh-through-the-remote-computers-firewall"', html)
 
     def test_self_contained_llm_instructions(self):
-        home = (build.OUT / "index.html").read_text()
+        home = (build.OUT / "lanblue.html").read_text()
         for slug in ("ssh", "virtual-machines"):
             page = (build.OUT / f"qol/{slug}.html").read_text()
             guide, rest = page.split('<details class="llm-instructions">')
@@ -572,11 +590,11 @@ Unchanged.
             if slug == "ssh":
                 self.assertIn("fingerprint", prompt)
                 self.assertIn("Ctrl+C", prompt)
-                self.assertLess(prompt.index("ssh codex 'whoami && hostname'"),
+                self.assertLess(prompt.index("ssh demo 'whoami && hostname'"),
                                 prompt.index("systemctl unmask sshd.service"))
                 # Keep both configuration files and the setup commands verbatim.
                 blocks = [c for c in blocks if c.startswith((
-                    "mkdir -p", "ssh-keygen -lf", "# secureblue-codex", "run0 ssh-keygen",
+                    "mkdir -p", "ssh-keygen -lf", "# secureblue-demo", "run0 ssh-keygen",
                     "# AllowUsers", "run0 chmod", "run0 timeout", "ssh-copy-id",
                     "run0 systemctl unmask", "virt-xml --connect")) or "--add-rich-rule" in c]
             else:
@@ -603,18 +621,18 @@ Unchanged.
         guide = self.ssh_walkthrough()
         before, setup = guide.split('id="configure-your-local-computer"')
         identity, = re.findall(r"^    IdentityFile (.+)$", setup, re.M)
-        self.assertEqual(identity, "~/.ssh/secureblue-codex")
+        self.assertEqual(identity, "~/.ssh/secureblue-demo")
         commands = re.findall(r"<pre><code>(.*?)</code></pre>", before, re.S)
         create, check = commands
         self.assertIn("overwrite", before.partition(create)[0])
         self.assertIn("passphrase", before.partition(create)[0])
         self.assertEqual(shlex.split(create.replace("\\\n", "")), [
             "mkdir", "-p", "-m", "700", "~/.ssh", "&&",
-            "ssh-keygen", "-t", "mldsa44-ed25519", "-f", identity, "-C", "codex@secureblue-codex"])
+            "ssh-keygen", "-t", "mldsa44-ed25519", "-f", identity, "-C", "demo@secureblue-demo"])
         self.assertEqual(check.strip(), f"ssh-keygen -lf {identity}.pub")
         self.assertIn("<code>(MLDSA44-ED25519)</code>", before.partition(check)[2])
         self.assertIn(f"ssh-copy-id -i {identity}.pub", setup)
-        self.assertIn("<code>codex@secureblue-codex</code>", setup)
+        self.assertIn("<code>demo@secureblue-demo</code>", setup)
         self.assertNotIn("mkdir -p", setup)
 
     def test_ssh_local_settings_and_fresh_remote(self):
@@ -622,14 +640,14 @@ Unchanged.
         local, remote = guide.split('id="create-a-host-key-on-the-remote-computer"')
         before, setup = local.split('id="configure-your-local-computer"')
         self.assertIn("fresh secureblue install", before)
-        self.assertIn("<code>secureblue-codex</code>", before)
-        self.assertIn("<code>secureblue-codex</code>", remote)
+        self.assertIn("<code>secureblue-demo</code>", before)
+        self.assertIn("<code>secureblue-demo</code>", remote)
         self.assertNotIn("run0", local)
         for command in re.findall(r"<pre><code>(.*?)</code></pre>", guide, re.S):
             self.assertNotIn("/etc/ssh/ssh_config", command)
-        self.assertLess(setup.index("vim ~/.ssh/config"), setup.index("Host codex\n"))
-        self.assertLess(setup.index("IdentityFile ~/.ssh/secureblue-codex"), setup.index("ssh -G codex"))
-        self.assertIn("remove only the <code>Host codex</code> block", remote)
+        self.assertLess(setup.index("vim ~/.ssh/config"), setup.index("Host demo\n"))
+        self.assertLess(setup.index("IdentityFile ~/.ssh/secureblue-demo"), setup.index("ssh -G demo"))
+        self.assertIn("remove only the <code>Host demo</code> block", remote)
         self.assertEqual(remote.count("ssh-keygen -t"), 1)
         self.assertIn("ssh-keygen -t mldsa44-ed25519 -N '' -f /etc/ssh/ssh_host_mldsa44_ed25519_key", remote)
         path = "/etc/ssh/sshd_config"
@@ -653,13 +671,13 @@ Unchanged.
         copy_command, = [c for c in blocks if c.startswith("ssh-copy-id ")]
         self.assertEqual(shlex.split(copy_command.replace("\\\n", "")), [
             "ssh-copy-id", "-i", identity + ".pub", "-o", "PreferredAuthentications=password",
-            "-o", "PasswordAuthentication=yes", "codex"])
+            "-o", "PasswordAuthentication=yes", "demo"])
         self.assertEqual([c for c in blocks if "PasswordAuthentication=yes" in c],
                          [temporary, copy_command])
         self.assertEqual(guide.count("PreferredAuthentications=password"), 1)
-        self.assertIn("ssh codex\n", blocks)
+        self.assertIn("ssh demo\n", blocks)
         copy = guide.index(copy_command)
-        verify = guide.index("ssh codex 'whoami && hostname'")
+        verify = guide.index("ssh demo 'whoami && hostname'")
         self.assertLess(guide.index(temporary), copy)
         self.assertLess(copy, verify)
         self.assertLess(verify, guide.index("Ctrl+C"))
@@ -674,17 +692,17 @@ Unchanged.
             self.assertIn("Copyright (c) 2014-2026 GrapheneOS", config)
         self.assertIn("UsePAM yes", server)
         self.assertIn("Subsystem sftp /usr/libexec/openssh/sftp-server", server)
-        self.assertTrue(client.startswith("# secureblue-codex\nHost codex\n"))
-        self.assertIn("    HostName 192.168.1.50", client)
+        self.assertTrue(client.startswith("# secureblue-demo\nHost demo\n"))
+        self.assertIn("    HostName 192.0.2.50", client)
         for setting in ("IdentitiesOnly yes", "PreferredAuthentications publickey",
                         "ForwardAgent no", "ForwardX11 no", "ClearAllForwardings yes",
                         "UpdateHostKeys no"):
             self.assertIn("    " + setting, client.splitlines())
         self.assertNotIn("UpdateHostKeys yes", client)
         blocks = re.findall(r"<pre><code>(.*?)</code></pre>", html, re.S)
-        self.assertIn("# AllowUsers codex", server.splitlines())
+        self.assertIn("# AllowUsers demo", server.splitlines())
         self.assertNotRegex(server, r"(?im)^\s*AllowUsers\s")
-        self.assertIn("    User codex", client.splitlines())
+        self.assertIn("    User demo", client.splitlines())
         for opt in ("HostKeyAlgorithms", "PubkeyAcceptedAlgorithms", "KexAlgorithms", "Ciphers"):
             value, = re.findall(rf"^{opt} (.+)$", server, re.M)
             self.assertIn(f"    {opt} {value}\n", client)
@@ -694,7 +712,7 @@ Unchanged.
         self.assertLess(html.index("sshd -t"), html.index("enable --now sshd.service"))
         self.assertIn("systemctl mask sshd.service", html)
         add, remove = [c for c in blocks if "rule='" in c]
-        self.assertIn('source address="192.168.1.20/32"', add)
+        self.assertIn('source address="192.0.2.20/32"', add)
         self.assertEqual(add.split("rule='")[1].split("'")[0], remove.split("rule='")[1].split("'")[0])
         for rule, op in ((add, "add"), (remove, "remove")):
             self.assertEqual(rule.count(f"--{op}-rich-rule"), 2)

@@ -1,10 +1,13 @@
-# LANBlue
+# LANGuides
 
 Work in this plain local folder. Leave Git, publication, GitHub setup and scheduled jobs alone unless explicitly requested. Work on the current version without creating historical snapshots. Preserve existing work and user data.
 
 Read [README.md](README.md) before editing. Follow its [editing examples](README.md#where-to-make-an-edit), [EDITORIAL.md](EDITORIAL.md) for writing and [DESIGN.md](DESIGN.md) for layout.
 
 ## Editing conventions
+
+- Keep both guides reachable from `guides.html` and preserve the four existing LANBlue section paths. Use the shared theme controls.
+- Work on LANBrowsing in `lanbrowsing/`. Keep the starter file list explicit. Check the ZIP against previews and individual downloads. Use reserved example domains for personal exceptions and exclude credentials, logs, backups and private profile data.
 
 - Keep the full secureblue Post-install, FAQ, Articles and illustrations in `reference/`. Preserve reviewed wording, front matter and explicit IDs. Update inbound links if an ID must change.
 - Edit Markdown, styles or generators instead of generated HTML. Use stable relative links. Make shared presentation changes once in the renderer or stylesheet.
@@ -25,4 +28,4 @@ Use the [README’s checker commands](README.md#updating-from-secureblue) to com
 
 [Rebuild and run the tests](README.md#preview-and-test). Verify coverage before changing expected counts. Remove only obsolete generated files for changed pages.
 
-Check the article index, search, deep links, mobile navigation, diagrams and warnings. Compare each secureblue original with its reviewed revision. Test both views, including commands and links. Check that only intended edits carry LANBlue labels in headings, directories and search. Keep original-only text and switch labels out of search.
+Check the landing page, both guide links, return navigation and LANBrowsing downloads. Check the article index, search, deep links, mobile navigation, diagrams and warnings. Compare each secureblue original with its reviewed revision. Test both views, including commands and links. Check that only intended edits carry LANBlue labels in headings, directories and search. Keep original-only text and switch labels out of search.

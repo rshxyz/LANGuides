@@ -8,17 +8,8 @@
 :root[data-theme="light"] { color-scheme: light }
 :root[data-theme="dark"] { color-scheme: dark }
 [hidden] { display: none !important }
-:focus-visible, :is(.theme,.versions) label:has(:focus-visible) { outline: 3px solid var(--link); outline-offset: 3px }
-#site-menu { display: flex; align-items: center; justify-content: space-between }
-#site-menu a:focus-visible { outline-color: #76c9f6; outline-offset: -4px }
-#site-menu ul li .brand img { filter: none }
-#site-menu .brand { font-weight: bold }
-.theme { display: flex; margin-inline: 12px; gap: 2px; color: #d9d7e2 }
-.theme label { position: relative; display: grid; place-items: center; border-radius: 50%; width: 36px; height: 36px }
-.theme input, .versions input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer }
-.theme svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round }
-.theme label:hover { background: #343147 }
-.theme label:has(:checked) { background: #464058; color: #97daff }
+:focus-visible, .versions label:has(:focus-visible) { outline: 3px solid var(--link); outline-offset: 3px }
+.versions input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer }
 .hero { width: 100%; box-sizing: border-box; padding-block: 2rem 1rem }
 #lanblue a { text-decoration: none }
 #search { display: block }
@@ -33,10 +24,9 @@ input[type="search"] {
   padding: .04rem .4rem; border-radius: .3rem; line-height: 1.45; letter-spacing: normal;
 }
 h1 .edition, h2 .edition, h3 .edition { vertical-align: middle }
-/* The switch labels the current version in place of the static badge. */
+/* Keep the label on LANBlue edits unless the reader selects the secureblue original. */
 :is(h1,h2,h3,h4):has(+ .versions) { margin-bottom: .55rem }
-:is(h1,h2,h3,h4):has(+ .versions) .edition { display: none }
-h1:has(+ .versions #recommended) .edition { display: inline-block }
+:is(h1,h2,h3,h4):has(+ .versions [value="original"]:checked:not(#current)) .edition { display: none }
 .versions input:is(#current,#recommended) { scroll-margin-top: 18rem }
 .versions {
   display: flex; width: fit-content; max-width: 100%; padding: 3px; box-sizing: border-box;
@@ -62,7 +52,7 @@ article > .lanblue-copy ol { padding-inline-start: 1.45rem }
 article > .lanblue-copy li + li { margin-top: .3rem }
 article > .lanblue-copy .table-container th, article > .lanblue-copy .table-container td { padding: .55rem .8rem }
 article > .lanblue-copy .table-container td:first-child { font-weight: 600; overflow-wrap: normal }
-.key, .priority, footer, :is(article,.original-copy,.lanblue-copy) > hr + p:is(:last-child,:has(+ .llm-instructions)) { font-size: .875rem; color: var(--muted) }
+.priority, footer, :is(article,.original-copy,.lanblue-copy) > hr + p:is(:last-child,:has(+ .llm-instructions)) { font-size: .875rem; color: var(--muted) }
 .llm-instructions { margin-top: 1.25rem; border-color: var(--line) }
 .llm-instructions summary { padding: .7rem .9rem; scroll-margin-top: 1rem }
 .llm-instructions summary::marker { color: var(--link) }
@@ -104,11 +94,6 @@ footer p { margin-block: .5rem }
 footer #social { margin: .6rem auto 0; max-inline-size: none }
 .provenance { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem 1rem }
 @media (max-width:735px) {
-  #site-menu { position: relative; display: block }
-  #site-menu ul { display: flex; flex-wrap: wrap; justify-content: space-between; padding-inline: .4rem }
-  #site-menu ul li:first-child { flex: 1 0 100% }
-  #site-menu ul li a { padding: .68rem .55rem; font-size: .92rem }
-  #site-menu .theme { position: absolute; top: .45rem; right: 0 }
   .hero { padding: 1.55rem 1rem .25rem }
   .device-img { margin: 1rem 0 0 }
   .device-img .laptop-img { width: 180px; height: auto }
@@ -122,6 +107,89 @@ footer #social { margin: .6rem auto 0; max-inline-size: none }
 @media (max-width:500px) {
   article > .lanblue-copy .table-container :is(th,td) { padding: .5rem .6rem }
 }
-@media (max-width:360px) {
-  #site-menu ul li a { padding-inline: .34rem; font-size: .85rem }
+
+/* LANGuides uses the same header, illustration and theme as LANBlue. */
+.guides .hero { padding: 1.7rem 0 2.4rem }
+.guides .hero h1 { font-size: clamp(2.2rem, 5vw, 3rem); letter-spacing: -.03em }
+.hero p { max-width: 47ch; margin: .75rem 0 0; color: var(--muted); line-height: 1.55 }
+.hero p:first-of-type { color: inherit; font-size: 1.125rem }
+.guides .device-img { margin: 0 }
+.guide { --indent: 5.25rem; border-top: 1px solid var(--line); padding: 1.65rem 0 }
+.guides .guide a.destination:any-link { display: grid; grid-template-columns: var(--indent) 1fr 2rem; color: inherit; text-decoration: none }
+.guide .destination svg {
+  width: 2.45rem; padding: .75rem; border-radius: 1rem; color: var(--link);
+  background: light-dark(#e0edff, #1e3655); fill: none; stroke: currentColor;
+  stroke-width: 2.3; stroke-linejoin: round; stroke-linecap: round;
+}
+.guide:last-child .destination svg:first-child { background: light-dark(#d6f3ef, #103d3c); color: light-dark(#08796e, #61d6c6) }
+.guide .destination .arrow { width: 1.5rem; padding: 0; margin-top: .25rem; background: none; stroke-width: 2 }
+.guide .destination:is(:hover,:focus-visible) h2 { color: var(--link); text-decoration: underline; text-underline-offset: .16em }
+.guide h2 { margin: 0; font-size: 1.55rem; line-height: 1.25 }
+.guide p { max-width: 62ch; margin: .4rem 1rem 0 0 }
+.guide ul { display: flex; flex-wrap: wrap; gap: .35rem 1.35rem; padding: 0; margin: .7rem 0 0 var(--indent); list-style: none }
+.guide li { margin: 0 }
+.guide li a { color: var(--link); text-underline-offset: .17em }
+@media (max-width:735px) {
+  .guides .hero { padding: 1rem 0 1.5rem; gap: 1.25rem }
+  .hero p:first-of-type { margin-top: .65rem; font-size: 1rem }
+  .guide { --indent: 3.4rem; padding: 1.3rem 0 }
+  .guide h2 { font-size: 1.3rem; align-self: center }
+  .guide .destination { align-items: center; grid-template-columns: var(--indent) 1fr 1.5rem }
+  .guide .destination svg:first-child { width: 1.85rem; padding: .42rem; border-radius: .7rem }
+  .guide .destination div { display: contents }
+  .guide .destination .arrow { grid-row: 1; grid-column: 3; margin: 0 }
+  .guide p { grid-column: 1 / -1; margin: .65rem 0 0 }
+  .guide ul { padding: 0; margin-left: 0; gap: .45rem 1rem }
+}
+@media (max-width:440px) {
+  .guide ul { display: grid; grid-template-columns: 1fr 1fr }
+}
+
+/* LANBlue sections stay below the shared guide switcher. */
+#blue-menu {
+  display: flex;
+  align-items: center;
+  padding: .45rem 2.5%;
+  gap: .35rem;
+  background: light-dark(#fff, #191d25);
+  border-bottom: 1px solid light-dark(#dce3ed, #353b48);
+}
+#blue-menu > a { padding: .5rem .8rem }
+#blue-menu > a:not(.guide-title) {
+  border-radius: .42rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 600;
+}
+#blue-menu .guide-title { padding-inline: 0; margin-right: 1rem }
+#blue-menu > a:not(.guide-title):is(:hover,[aria-current]) {
+  color: var(--link);
+  background: light-dark(#e7efff, #25344d);
+}
+.reference-option, .reference-label {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--muted);
+  min-height: 2.25rem;
+  font-size: .86rem;
+  font-weight: 550;
+}
+.reference-option, .reference-option input { cursor: pointer }
+.reference-option input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--link) }
+/* The same edition labels drive the directories, FAQ and search. */
+body:has(#include-reference:not(:checked)) :is(
+  [data-reference], .sections section:not(:has(.edition)),
+  .preview li:not(:has(.edition)), .catalog li:not(:has(.edition)),
+  .faq-group:not(:has(.edition)), .answer:not(:has(.edition))
+),
+body:has(#include-reference:checked) .local-only { display: none }
+@media (max-width: 47rem) {
+  #blue-menu { flex-wrap: wrap; gap: 0; padding: .3rem 3% }
+  #blue-menu .guide-title { flex: 1; margin-right: .25rem; padding-block: .35rem }
+  #blue-menu > a:not(.guide-title) { order: 1; flex: auto; padding-inline: .32rem; text-align: center; font-size: .82rem }
+  #blue-menu::before { content: ""; flex-basis: 100%; order: 1 }
+  .reference-option, .reference-label { font-size: .8rem }
 }

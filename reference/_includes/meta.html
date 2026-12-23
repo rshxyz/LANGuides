@@ -1,4 +1,4 @@
-{% comment %}LANBlue adapted the secureblue metadata for an independent site with local assets.{% endcomment %}
+{% comment %}LANGuides adapted the secureblue metadata for an independent site with local assets.{% endcomment %}
 <meta charset="utf-8"/>
 <title>{{ page.title | escape }}</title>
 <meta name="description" content="{{ page.description | escape }}">
@@ -8,10 +8,11 @@
 <meta property="og:title" content="{{ page.title | escape }}">
 <meta property="og:description" content="{{ page.description | escape }}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="LANBlue">
-<meta name="apple-mobile-web-app-title" content="LANBlue">
+<meta property="og:site_name" content="{{ site }}">
+<meta name="apple-mobile-web-app-title" content="{{ site }}">
 <link rel="icon" type="image/svg+xml" href="{{ root }}assets/icons/favicon.svg">
 <link rel="manifest" href="{{ root }}assets/manifest.webmanifest">
 <script src="{{ root }}theme.js"></script>
 <link rel="stylesheet" href="{{ root }}assets/main.css">
 <link rel="stylesheet" href="{{ root }}style.css">
+<link rel="stylesheet" href="{{ root }}menu.css">

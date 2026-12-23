@@ -7,7 +7,22 @@
         {% include 'meta.html' %}
     </head>
     <body id="top">
-        {% include 'header.html' %}
+        <header>
+            {{ site_menu }}
+            {% unless hub %}
+            <nav id="blue-menu" aria-label="LANBlue">
+                <a class="guide-title" href="{{ root }}lanblue.html"{% if current_page == "" %} aria-current="page"{% endif %}>LANBlue</a>
+                {% for item in sections %}
+                <a href="{{ root }}{{ item.path }}"{% if item.key == "post-install" %} data-reference{% endif %}{% if item.key == current_page %} aria-current="page"{% endif %}>{{ item.label }}</a>
+                {% endfor %}
+                {% if reference_only %}
+                <span class="reference-label">secureblue reference</span>
+                {% else %}
+                <label class="reference-option"><input type="checkbox" id="include-reference" autocomplete="off">Include secureblue reference</label>
+                {% endif %}
+            </nav>
+            {% endunless %}
+        </header>
 
         {% if current_page == "" %}
             {% include 'hero.html' %}
@@ -18,5 +33,6 @@
         </main>
 
         {% include 'footer.html' %}
+        {% unless hub %}<script src="{{ root }}search.js"></script>{% endunless %}
     </body>
 </html>

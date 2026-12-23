@@ -1,0 +1,75 @@
+/* LANGuides navigation shared by the reading pages and the browser report. */
+#site-menu {
+  display: flex;
+  align-items: center;
+  background: #241f31;
+  color: #fff;
+  font: 1rem/1.5 system-ui, sans-serif;
+  letter-spacing: .009375rem;
+  white-space: nowrap;
+}
+#site-menu > a {
+  display: flex;
+  align-items: center;
+  padding: 1em;
+  color: inherit;
+  text-decoration: none;
+}
+#site-menu > a:first-child { font-weight: 700 }
+#site-menu > a:first-child img { width: 1.8rem; height: 1.8rem; margin-right: .5rem }
+#site-menu > a:hover, #site-menu label:hover { background: #343147 }
+#site-menu > a[aria-current] { color: #76c9f6 }
+#site-menu > a[aria-current]:hover { color: #aedff9 }
+#site-menu > a:focus-visible { outline: 3px solid #76c9f6; outline-offset: -4px }
+#site-menu .theme:not([hidden]) {
+  display: flex;
+  margin: 0 12px 0 auto;
+  gap: 2px;
+  color: #d9d7e2;
+}
+#site-menu label {
+  display: grid;
+  place-items: center;
+  position: relative;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+}
+#site-menu input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+#site-menu label:has(:checked) { color: #97daff; background: #464058 }
+#site-menu label:has(:focus-visible) { outline: 3px solid #76c9f6; outline-offset: 1px }
+#site-menu svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+@media (max-width: 39rem) {
+  #site-menu { position: relative; flex-wrap: wrap; font-size: .92rem }
+  #site-menu > a { padding: .68rem 1rem }
+  #site-menu > a:first-child { flex: 1 0 100%; box-sizing: border-box; padding-inline-end: 8.5rem }
+  #site-menu > a:not(:first-child) { flex: 1; justify-content: center }
+  #site-menu .theme { position: absolute; top: .4rem; right: 0 }
+}
+
+/* A guide name leads back to its first page or view. */
+header a.guide-title:any-link {
+  color: light-dark(#241f31, #dce2ec);
+  font: 725 1.06rem/1.5 system-ui, sans-serif;
+  letter-spacing: -.02em;
+  text-decoration: none;
+}
+header a.guide-title:hover { text-decoration: underline; text-underline-offset: .17em }
+@media (max-width: 35rem) {
+  header a.guide-title:any-link { font-size: .95rem }
+}

@@ -1,7 +1,7 @@
 {
-  "name": "LANBlue",
-  "short_name": "LANBlue",
-  "description": "Independent desktop guides for secureblue",
+  "name": "LANGuides",
+  "short_name": "LANGuides",
+  "description": "Desktop and browser guides for Linux",
   "start_url": "../index.html",
   "scope": "../",
   "icons": [

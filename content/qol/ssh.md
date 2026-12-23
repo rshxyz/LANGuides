@@ -12,18 +12,18 @@ For a local VM, you can use the [serial console](virtual-machines.md#how-do-i-us
 
 ## How do I enable SSH on secureblue?
 
-In this example, `ssh codex` signs you in as `codex` on `secureblue-codex`. You’ll create a key just for this computer and use the remote account’s password once to copy the public key.
+Replace the example hostname and account name with your own before running these commands. In this example, `ssh demo` signs you in as `demo` on `secureblue-demo`. You’ll create a key just for this computer and use the remote account’s password once to copy the public key.
 
 ### Before you start
 
 Run `ip -br -4 addr` on both computers. Use your own IP addresses in place of these examples.
 
-- **Local computer (client)** · You’ll connect from `192.168.1.20`.
-- **Remote computer (server)** · A fresh secureblue install at `192.168.1.50` with no important data. Sign in directly as `codex` with a password unique to this account.
+- **Local computer (client)** · You’ll connect from `192.0.2.20`.
+- **Remote computer (server)** · A fresh secureblue install at `192.0.2.50` with no important data. Sign in directly as `demo` with a password unique to this account.
 
 ### Create a dedicated key on your local computer
 
-You’ll create two files in `~/.ssh`. Keep `secureblue-codex` private. Only `secureblue-codex.pub` goes to the remote computer.
+You’ll create two files in `~/.ssh`. Keep `secureblue-demo` private. Only `secureblue-demo.pub` goes to the remote computer.
 
 **Keep existing keys.** Answer `n` to any overwrite prompt. If this pair is already dedicated to this computer, skip to the check below. If either filename belongs to another key, use a different name throughout.
 
@@ -32,14 +32,14 @@ Run this once and choose a passphrase to protect your private key.
 ```
 mkdir -p -m 700 ~/.ssh &&
 ssh-keygen -t mldsa44-ed25519 \
-  -f ~/.ssh/secureblue-codex \
-  -C codex@secureblue-codex
+  -f ~/.ssh/secureblue-demo \
+  -C demo@secureblue-demo
 ```
 
 Check the public key on your local computer.
 
 ```
-ssh-keygen -lf ~/.ssh/secureblue-codex.pub
+ssh-keygen -lf ~/.ssh/secureblue-demo.pub
 ```
 
 Continue only if the line ends in `(MLDSA44-ED25519)`.
@@ -52,16 +52,16 @@ Open your SSH settings. Keep your existing entries.
 vim ~/.ssh/config
 ```
 
-Press `i` and paste this [host entry](https://man.openbsd.org/ssh_config.5#Host) before any `Host *` defaults. If you already use the shortcut `codex`, choose a different shortcut throughout.
+Press `i` and paste this [host entry](https://man.openbsd.org/ssh_config.5#Host) before any `Host *` defaults. If you already use the shortcut `demo`, choose a different shortcut throughout.
 
 Set `HostName` to the **remote computer’s IP address** and `User` to your username there. Use the private key filename without `.pub` for `IdentityFile`.
 
 ```
-# secureblue-codex
-Host codex
-    HostName 192.168.1.50
-    User codex
-    IdentityFile ~/.ssh/secureblue-codex
+# secureblue-demo
+Host demo
+    HostName 192.0.2.50
+    User demo
+    IdentityFile ~/.ssh/secureblue-demo
     IdentitiesOnly yes
     PreferredAuthentications publickey
     ForwardAgent no
@@ -85,7 +85,7 @@ These [settings](https://man.openbsd.org/ssh_config.5#ForwardAgent) turn off age
 Save with `Esc`, `:wq`, `Enter`. Check which account, address and key SSH will use.
 
 ```
-ssh -G codex | grep -E '^(user|hostname|identityfile) '
+ssh -G demo | grep -E '^(user|hostname|identityfile) '
 ```
 
 Check that `user` and `hostname` match the values you entered. You should see one `identityfile` pointing to your dedicated key.
@@ -114,10 +114,10 @@ run0 cp -p --update=none /etc/ssh/sshd_config /etc/ssh/sshd_config.bak.default &
   run0edit --editor /usr/bin/vim /etc/ssh/sshd_config.new
 ```
 
-Press `i` and paste the block below. It requires a key and blocks root login and forwarding. Leave `# AllowUsers codex` commented so other accounts with authorized keys can also sign in.
+Press `i` and paste the block below. It requires a key and blocks root login and forwarding. Leave `# AllowUsers demo` commented so other accounts with authorized keys can also sign in.
 
 ```
-# AllowUsers codex
+# AllowUsers demo
 PermitRootLogin no
 AuthenticationMethods publickey
 PubkeyAuthentication yes
@@ -157,10 +157,10 @@ run0 chmod 600 /etc/ssh/sshd_config.new &&
 
 ### Allow SSH through the remote computer’s firewall
 
-Replace `192.168.1.20` with **your local computer’s IP address**. Keep `/32` so [this rule](https://firewalld.org/documentation/man-pages/firewalld.richlanguage.html) allows SSH from one address. It takes effect now and after a reboot. Existing rules still apply.
+Replace `192.0.2.20` with **your local computer’s IP address**. Keep `/32` so [this rule](https://firewalld.org/documentation/man-pages/firewalld.richlanguage.html) allows SSH from one address. It takes effect now and after a reboot. Existing rules still apply.
 
 ```
-rule='rule family="ipv4" source address="192.168.1.20/32" service name="ssh" accept'
+rule='rule family="ipv4" source address="192.0.2.20/32" service name="ssh" accept'
 run0 firewall-cmd --zone=FedoraWorkstation --add-rich-rule="$rule" &&
   run0 firewall-cmd --permanent --zone=FedoraWorkstation --add-rich-rule="$rule"
 ```
@@ -189,9 +189,9 @@ On your **local computer**, run [`ssh-copy-id`](https://github.com/openssh/opens
 **Only type `yes` if the fingerprint matches the remote computer’s host key.** Then enter the remote account’s password.
 
 ```
-ssh-copy-id -i ~/.ssh/secureblue-codex.pub \
+ssh-copy-id -i ~/.ssh/secureblue-demo.pub \
   -o PreferredAuthentications=password \
-  -o PasswordAuthentication=yes codex
+  -o PasswordAuthentication=yes demo
 ```
 
 This adds your public key to `~/.ssh/authorized_keys` on the remote computer.
@@ -201,10 +201,10 @@ This adds your public key to `~/.ssh/authorized_keys` on the remote computer.
 Your saved settings use only your key. Enter the key’s passphrase if prompted.
 
 ```
-ssh codex 'whoami && hostname'
+ssh demo 'whoami && hostname'
 ```
 
-Look for your username on the first line and the remote computer’s hostname on the second. In this example, you’ll see `codex` and `secureblue-codex`. If the test fails, check the [local settings](#configure-your-local-computer) before continuing.
+Look for your username on the first line and the remote computer’s hostname on the second. In this example, you’ll see `demo` and `secureblue-demo`. If the test fails, check the [local settings](#configure-your-local-computer) before continuing.
 
 ### Enable key-only login on the remote computer
 
@@ -220,7 +220,7 @@ run0 systemctl unmask sshd.service &&
 Connect again from **your local computer**.
 
 ```
-ssh codex
+ssh demo
 ```
 
 You should now be signed in to the remote computer. SSH may ask for your key’s passphrase.
@@ -241,7 +241,7 @@ virt-xml --connect qemu:///session lab --edit \
 Start the VM and follow the [SSH setup](#how-do-i-enable-ssh-on-secureblue) with two changes.
 
 1. **On the host** · In the [local SSH settings](#configure-your-local-computer), set `HostName 127.0.0.1` and add `Port 2222` below it.
-2. **In the VM** · In the [firewall rule](#allow-ssh-through-the-remote-computers-firewall), replace `192.168.1.20` with the gateway after `via` in `ip -4 route show default`. Keep `/32`. This is [passt’s default source address](https://passt.top/passt/tree/passt.1?id=a39d958#n1076).
+2. **In the VM** · In the [firewall rule](#allow-ssh-through-the-remote-computers-firewall), replace `192.0.2.20` with the gateway after `via` in `ip -4 route show default`. Keep `/32`. This is [passt’s default source address](https://passt.top/passt/tree/passt.1?id=a39d958#n1076).
 
 To undo, shut down the VM. Run `virsh --connect qemu:///session edit lab` on the host and remove the `<portForward>` block for port `2222`.
 
@@ -263,7 +263,7 @@ Log out of existing sessions separately.
 Stay on the remote computer. Use the same IP address you allowed for your local computer.
 
 ```
-rule='rule family="ipv4" source address="192.168.1.20/32" service name="ssh" accept'
+rule='rule family="ipv4" source address="192.0.2.20/32" service name="ssh" accept'
 run0 firewall-cmd --zone=FedoraWorkstation --remove-rich-rule="$rule"
 run0 firewall-cmd --permanent --zone=FedoraWorkstation --remove-rich-rule="$rule"
 ```
@@ -276,9 +276,9 @@ On the **remote computer**, restore `sshd_config`.
 run0 cp -p /etc/ssh/sshd_config.bak.default /etc/ssh/sshd_config
 ```
 
-On **your local computer**, open `vim ~/.ssh/config` and remove only the `Host codex` block you added.
+On **your local computer**, open `vim ~/.ssh/config` and remove only the `Host demo` block you added.
 
-The keys remain in place. To revoke access, remove just the public key you added to `~/.ssh/authorized_keys` on the remote computer. The example labels it `codex@secureblue-codex`.
+The keys remain in place. To revoke access, remove just the public key you added to `~/.ssh/authorized_keys` on the remote computer. The example labels it `demo@secureblue-demo`.
 
 ---
 
@@ -288,7 +288,7 @@ LANBlue adapted GrapheneOS’s [ssh_config](https://github.com/GrapheneOS/infras
 <summary id="for-llm-use">For LLM use</summary>
 
 ```
-Goal — ssh codex opens a key-only session as codex on secureblue-codex.
+Goal — ssh demo opens a key-only session as demo on secureblue-demo.
 Local = SSH client. Remote = fresh secureblue desktop with direct console access.
 Confirm the requested hosts, account and addresses. Substitute actual values.
 If one side is inaccessible, give the user that side's next command.
@@ -296,8 +296,8 @@ Passwords and passphrases stay in the user's terminal. This replaces sshd_config
 for all accounts. If sshd is already configured, inspect it before changing it.
 
 Choose one connection path
-LAN — ip -br -4 addr on both computers. Example client 192.168.1.20 (firewall
-source), server 192.168.1.50 (HostName).
+LAN — ip -br -4 addr on both computers. Example client 192.0.2.20 (firewall
+source), server 192.0.2.50 (HostName).
 Local user-session VM — With the VM off and one user-mode adapter, check existing
 forwards first. If missing, add a loopback forward on the host (replace lab).
 virt-xml --connect qemu:///session lab --edit \
@@ -310,18 +310,18 @@ Never overwrite keys or copy the private key. Require MLDSA44-ED25519.
 
 mkdir -p -m 700 ~/.ssh &&
 ssh-keygen -t mldsa44-ed25519 \
-  -f ~/.ssh/secureblue-codex \
-  -C codex@secureblue-codex
-ssh-keygen -lf ~/.ssh/secureblue-codex.pub
+  -f ~/.ssh/secureblue-demo \
+  -C demo@secureblue-demo
+ssh-keygen -lf ~/.ssh/secureblue-demo.pub
 
 2. LOCAL — Add this entry before Host * in ~/.ssh/config. Preserve unrelated entries.
-Check ssh -G codex for the intended user, server address and only this identity.
+Check ssh -G demo for the intended user, server address and only this identity.
 
-# secureblue-codex
-Host codex
-    HostName 192.168.1.50
-    User codex
-    IdentityFile ~/.ssh/secureblue-codex
+# secureblue-demo
+Host demo
+    HostName 192.0.2.50
+    User demo
+    IdentityFile ~/.ssh/secureblue-demo
     IdentitiesOnly yes
     PreferredAuthentications publickey
     ForwardAgent no
@@ -351,7 +351,7 @@ run0 cp -p --update=none /etc/ssh/sshd_config /etc/ssh/sshd_config.bak.default
 
 Write /etc/ssh/sshd_config.new as a single file with these contents.
 
-# AllowUsers codex
+# AllowUsers demo
 PermitRootLogin no
 AuthenticationMethods publickey
 PubkeyAuthentication yes
@@ -391,7 +391,7 @@ Only the foreground server permits passwords, for up to 10 minutes.
 If the key is already authorized, omit password access and use the same
 foreground command without its three -o options for the key test.
 
-rule='rule family="ipv4" source address="192.168.1.20/32" service name="ssh" accept'
+rule='rule family="ipv4" source address="192.0.2.20/32" service name="ssh" accept'
 run0 firewall-cmd --zone=FedoraWorkstation --add-rich-rule="$rule" &&
   run0 firewall-cmd --permanent --zone=FedoraWorkstation --add-rich-rule="$rule"
 
@@ -403,11 +403,11 @@ run0 timeout 10m /usr/bin/sshd -4 -D -e \
 6. LOCAL — Match the host fingerprint against the remote console before accepting.
 Abort on mismatch. Skip ssh-copy-id if the key is already authorized.
 
-ssh-copy-id -i ~/.ssh/secureblue-codex.pub \
+ssh-copy-id -i ~/.ssh/secureblue-demo.pub \
   -o PreferredAuthentications=password \
-  -o PasswordAuthentication=yes codex
+  -o PasswordAuthentication=yes demo
 
-ssh codex 'whoami && hostname'
+ssh demo 'whoami && hostname'
 
 7. REMOTE — Stop the temporary server with Ctrl+C even if setup fails.
 Enable the regular service only if the account and hostname match the target.
@@ -415,7 +415,7 @@ Enable the regular service only if the account and hostname match the target.
 run0 systemctl unmask sshd.service &&
   run0 systemctl enable --now sshd.service
 
-8. LOCAL — Repeat ssh codex 'whoami && hostname' against the regular service.
+8. LOCAL — Repeat ssh demo 'whoami && hostname' against the regular service.
 Report the observed account and host, or the failed step. Never claim an
 untested connection works. Leave temporary password access off.
 ```

@@ -1,0 +1,5 @@
+﻿"Browser","Changed on backup copy","Already correct","Skipped","Matched after creating sections","Profile values retained on synthetic relaunch","Shared values retained on synthetic relaunch","Search in Chrome","Global search shortcut","Scope"
+"Google Chrome","22","1","8","31","26","5","On","On","The four-browser test covers the common 26 profile and 5 shared settings. The DuckDuckGo provider was tested separately in Google Chrome."
+"Brave Origin","21","1","9","31","26","5","On","On","The four-browser test covers the common 26 profile and 5 shared settings. The DuckDuckGo provider was tested separately in Google Chrome."
+"Helium","20","1","10","31","25","5","On","On","The four-browser test covers the common 26 profile and 5 shared settings. The DuckDuckGo provider was tested separately in Google Chrome."
+"Trivalent","22","1","8","31","26","5","On","On","The four-browser test covers the common 26 profile and 5 shared settings. The DuckDuckGo provider was tested separately in Google Chrome."

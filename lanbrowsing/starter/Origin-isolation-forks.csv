@@ -1,0 +1,31 @@
+﻿Browser,Engine version,OS,Other LANBrowsing rules,Level,Value,Policy status,Origin-keyed mode,Parent renderer,Same origin renderer,Other port renderer,Other site renderer,Other port result
+Brave Origin 1.101.63,159.0.8154.59,AlmaLinux 10.3,No,Managed,true,OK,On,6,6,7,8,Separate
+Brave Origin 1.101.63,159.0.8154.59,AlmaLinux 10.3,No,Managed,false,OK,Off,6,6,6,7,Shared
+Brave Origin 1.101.63,159.0.8154.59,AlmaLinux 10.3,No,Recommended,true,OK,On,6,6,7,8,Separate
+Brave Origin 1.101.63,159.0.8154.59,AlmaLinux 10.3,No,Recommended,false,OK,Off,6,6,6,7,Shared
+Brave Origin 1.101.63,159.0.8154.59,AlmaLinux 10.3,No,Unset,—,Absent,Off,6,6,6,7,Shared
+Helium 0.23.1.1,159.0.8154.58,AlmaLinux 10.3,No,Managed,true,OK,On,6,6,7,9,Separate
+Helium 0.23.1.1,159.0.8154.58,AlmaLinux 10.3,No,Managed,false,OK,Off,6,6,6,7,Shared
+Helium 0.23.1.1,159.0.8154.58,AlmaLinux 10.3,No,Recommended,true,OK,On,6,6,7,9,Separate
+Helium 0.23.1.1,159.0.8154.58,AlmaLinux 10.3,No,Recommended,false,OK,Off,6,6,6,7,Shared
+Helium 0.23.1.1,159.0.8154.58,AlmaLinux 10.3,No,Unset,—,Absent,Off,6,6,6,7,Shared
+Brave Origin 1.101.63,159.0.8154.59,AlmaLinux 10.3,Yes,Managed,true,OK,On,7,7,8,9,Separate
+Brave Origin 1.101.63,159.0.8154.59,AlmaLinux 10.3,Yes,Managed,false,OK,Off,7,7,7,8,Shared
+Brave Origin 1.101.63,159.0.8154.59,AlmaLinux 10.3,Yes,Recommended,true,OK,On,7,7,8,9,Separate
+Brave Origin 1.101.63,159.0.8154.59,AlmaLinux 10.3,Yes,Recommended,false,OK,Off,7,7,7,8,Shared
+Brave Origin 1.101.63,159.0.8154.59,AlmaLinux 10.3,Yes,Unset,—,Absent,Off,7,7,7,8,Shared
+Helium 0.23.1.1,159.0.8154.58,AlmaLinux 10.3,Yes,Managed,true,OK,On,7,7,9,10,Separate
+Helium 0.23.1.1,159.0.8154.58,AlmaLinux 10.3,Yes,Managed,false,OK,Off,7,7,7,9,Shared
+Helium 0.23.1.1,159.0.8154.58,AlmaLinux 10.3,Yes,Recommended,true,OK,On,7,7,9,10,Separate
+Helium 0.23.1.1,159.0.8154.58,AlmaLinux 10.3,Yes,Recommended,false,OK,Off,7,7,7,9,Shared
+Helium 0.23.1.1,159.0.8154.58,AlmaLinux 10.3,Yes,Unset,—,Absent,Off,7,7,7,9,Shared
+Trivalent 159.0.8154.58-449237,159.0.8154.58,secureblue 45,No,Managed,true,OK,On,6,6,8,9,Separate
+Trivalent 159.0.8154.58-449237,159.0.8154.58,secureblue 45,No,Managed,false,OK,Off,6,6,7,8,Separate
+Trivalent 159.0.8154.58-449237,159.0.8154.58,secureblue 45,No,Recommended,true,OK,On,6,6,7,8,Separate
+Trivalent 159.0.8154.58-449237,159.0.8154.58,secureblue 45,No,Recommended,false,OK,Off,6,6,7,8,Separate
+Trivalent 159.0.8154.58-449237,159.0.8154.58,secureblue 45,No,Unset,—,Absent,On,6,6,7,8,Separate
+Trivalent 159.0.8154.58-449237,159.0.8154.58,secureblue 45,Yes,Managed,true,OK,On,6,6,7,8,Separate
+Trivalent 159.0.8154.58-449237,159.0.8154.58,secureblue 45,Yes,Managed,false,OK,Off,6,6,7,8,Separate
+Trivalent 159.0.8154.58-449237,159.0.8154.58,secureblue 45,Yes,Recommended,true,OK,On,6,6,7,8,Separate
+Trivalent 159.0.8154.58-449237,159.0.8154.58,secureblue 45,Yes,Recommended,false,OK,Off,6,6,7,8,Separate
+Trivalent 159.0.8154.58-449237,159.0.8154.58,secureblue 45,Yes,Unset,—,Absent,On,6,6,7,8,Separate

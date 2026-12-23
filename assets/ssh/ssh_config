@@ -1,8 +1,8 @@
-# secureblue-codex
-Host codex
-    HostName 192.168.1.50
-    User codex
-    IdentityFile ~/.ssh/secureblue-codex
+# secureblue-demo
+Host demo
+    HostName 192.0.2.50
+    User demo
+    IdentityFile ~/.ssh/secureblue-demo
     IdentitiesOnly yes
     PreferredAuthentications publickey
     ForwardAgent no

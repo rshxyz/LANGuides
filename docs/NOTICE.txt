@@ -1,5 +1,5 @@
-LANBlue
-Independent desktop documentation for secureblue
+LANGuides
+LANBlue desktop documentation and LANBrowsing settings for Linux
 LANBlue is unaffiliated with the secureblue project.
 
 Source material and site design
@@ -7,9 +7,10 @@ Copyright 2024-2026 The Secureblue Authors
 https://github.com/secureblue/secureblue.dev
 Apache License, Version 2.0 (LICENSE.txt)
 
-LANBlue adapts the website templates, presentation, navigation, links and
-selected documentation. LANBlue supplies its own branding, desktop guides,
-search, appearance controls and offline build. The original project names
+LANGuides adapts the website templates, presentation, navigation, links and
+selected documentation. The landing page reuses the LANBlue layout and
+laptop artwork. LANBlue supplies its own branding, desktop guides, search,
+appearance controls and offline build. The original project names
 in the documentation identify the projects being described.
 
 LANBlue removed screenshot metadata and embedded export metadata from

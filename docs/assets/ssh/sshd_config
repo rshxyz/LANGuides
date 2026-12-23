@@ -1,4 +1,4 @@
-# AllowUsers codex
+# AllowUsers demo
 PermitRootLogin no
 AuthenticationMethods publickey
 PubkeyAuthentication yes
