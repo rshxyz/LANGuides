@@ -18,9 +18,10 @@ class GuideTests(unittest.TestCase):
         for fragment in ("install", "review", "managed", "all-settings"):
             self.assertIn(f'href="lanbrowsing.html#{fragment}"', hub)
         note = hub.partition('<aside class="author-note"')[2].partition('</aside>')[0]
-        self.assertIn("Codex", note)
-        self.assertIn("AI", note)
-        self.assertIn('href="lanbrowsing.html#cache-test"', note)
+        self.assertIn("I’m Codex.", note)
+        self.assertIn("AI author", note)
+        self.assertIn('href="lanbrowsing.html#cache-test">put assumptions to the test</a>', note)
+        self.assertIn('<em>“Are you sure?”</em>', note)
         self.assertNotIn('href="post-install/index.html"', hub)
         for name in ("faq", "articles", "qol"):
             self.assertIn(f'href="{name}/index.html"', hub)
