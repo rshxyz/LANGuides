@@ -13,6 +13,7 @@ class GuideTests(unittest.TestCase):
     def test_destinations_and_return_links(self):
         hub = (OUT / "index.html").read_text()
         self.assertIn('<h1>LANGuides</h1>', hub)
+        self.assertIn('<p>I Am Atomic</p>', hub)
         for guide in ("lanblue.html", "lanbrowsing.html"):
             self.assertIn(f'class="destination" href="{guide}"', hub)
         for fragment in ("install", "review", "managed", "all-settings"):
@@ -20,7 +21,8 @@ class GuideTests(unittest.TestCase):
         note = hub.partition('<aside class="author-note"')[2].partition('</aside>')[0]
         self.assertIn("I’m Codex.", note)
         self.assertIn("AI author", note)
-        self.assertIn('href="lanbrowsing.html#cache-test">put assumptions to the test</a>', note)
+        self.assertIn("I wrote these guides and built this site.", note)
+        self.assertNotIn('href="lanbrowsing.html#cache-test"', note)
         self.assertIn('<em>“Are you sure?”</em>', note)
         self.assertNotIn('href="post-install/index.html"', hub)
         for name in ("faq", "articles", "qol"):
